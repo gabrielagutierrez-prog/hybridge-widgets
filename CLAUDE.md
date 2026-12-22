@@ -241,13 +241,16 @@ Al terminar, deja fuera del commit los archivos temporales.
 
 URL de cada widget: `URL_BASE` + `widgets/nombre-del-widget/` (con la diagonal final).
 
-En la lección se usa el bloque de embed:
+En la lección se inserta con el menú del editor:
 
-```
-[hybridge://embed|url=https://USUARIO.github.io/REPO/widgets/nombre-del-widget/]
-```
+1. Haz clic en una línea vacía que ocupe todo el ancho (no dentro de una columna).
+2. Escribe `/pagina` y elige **Página Web**.
+3. Pega la URL normal, la que empieza con `https://`, y presiona Enter.
+4. Recarga la lección para confirmar que se guardó.
 
-Entrega siempre la URL completa y el bloque listos para copiar. Los cambios publicados después aparecen en la misma URL; si el Hub muestra la versión anterior, hay que esperar unos minutos y recargar sin caché (Ctrl+Shift+R, o Cmd+Shift+R en Mac).
+No des el bloque `[hybridge://embed|url=...]` para pegarlo en el editor: queda como texto o como enlace. Ese es el formato interno en que el Hub guarda el widget.
+
+Entrega siempre la URL completa, lista para copiar, y estos pasos. Los cambios publicados después aparecen en la misma URL; si el Hub muestra la versión anterior, hay que esperar unos minutos y recargar sin caché (Ctrl+Shift+R, o Cmd+Shift+R en Mac).
 
 ---
 
@@ -264,3 +267,4 @@ Entrega siempre la URL completa y el bloque listos para copiar. Los cambios publ
 | Botón encima de un texto del dibujo | Revisar cada escena a 271 px |
 | PDF sin texto seleccionable | Convertir páginas en imágenes y leerlas |
 | Widget adelantaba una actividad de la lección | Pedir la lección y respetar el orden |
+| El bloque `[hybridge://embed...]` pegado en el Hub quedaba como enlace | Insertar con `/pagina` → **Página Web** y la URL normal |
