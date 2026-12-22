@@ -1,0 +1,176 @@
+/* =========================================================================
+   PLANTILLA BASE
+   Cambia el prefijo "pl-" por uno propio del widget en los tres archivos.
+   ========================================================================= */
+
+:root {
+  --pl-accent: var(--hb-yellow);   /* color principal del tema */
+  --pl-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[hidden] { display: none !important; }
+
+/* App de altura fija. En Hybridge Hub el embed mide 750 px de alto y
+   ≈270–810 px de ancho. Navegación y controles quedan SIEMPRE visibles;
+   si algo no cabe, solo la pantalla activa hace scroll. */
+html, body { height: 100%; }
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: var(--space-3) 0;
+  overflow: hidden;
+}
+body > .wrap {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--space-4);
+}
+
+/* -------------------------------------------------------------------------
+   NAVEGACIÓN Y CONTROLES
+   ------------------------------------------------------------------------- */
+
+.pl-nav { flex: none; display: flex; gap: var(--space-2); margin-bottom: var(--space-3); overflow-x: auto; scrollbar-width: none; }
+.pl-dot {
+  flex: none;
+  padding: 5px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-chip);
+  background: transparent;
+  color: var(--color-text-muted);
+  font: var(--fw-bold) var(--fs-label) var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.pl-dot:hover { color: var(--color-text); border-color: var(--color-border-strong); }
+.pl-dot.is-done { color: var(--hb-mint); }
+.pl-dot.is-active { background: var(--pl-accent); border-color: var(--pl-accent); color: var(--hb-black); }
+
+.pl-controls { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-3); }
+.pl-controls .hb-btn { padding: var(--space-2) var(--space-6); }
+.pl-controls .hb-btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none; box-shadow: none; }
+.pl-count { font-family: var(--font-mono); font-size: var(--fs-caption); color: var(--color-text-muted); }
+
+/* -------------------------------------------------------------------------
+   PANTALLAS
+   ------------------------------------------------------------------------- */
+
+.pl-deck { position: relative; flex: 1; min-height: 0; overflow-x: clip; }
+.pl-slide {
+  display: none;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+.pl-slide > * { flex: none; }
+.pl-slide.is-active { display: flex; }
+.pl-slide.enter-next { animation: plNext 0.5s var(--pl-ease) both; }
+.pl-slide.enter-prev { animation: plPrev 0.5s var(--pl-ease) both; }
+@keyframes plNext { from { opacity: 0; transform: translateX(50px); } }
+@keyframes plPrev { from { opacity: 0; transform: translateX(-50px); } }
+@keyframes plRise { from { opacity: 0; transform: translateY(18px); } }
+
+.pl-title { font-size: 2rem; font-weight: var(--fw-black); line-height: var(--lh-tight); letter-spacing: var(--tracking-tight); text-wrap: balance; margin-bottom: var(--space-4); }
+.pl-title--xl { font-size: clamp(2.1rem, 8.5vw, 4rem); margin: 0; }
+.pl-lead { font-size: var(--fs-body-l); color: var(--color-text-muted); }
+
+/* Portada */
+.pl-cover { background: radial-gradient(80% 60% at 85% 10%, rgba(192, 124, 255, 0.28), transparent 65%), var(--color-surface); }
+.pl-cover-content { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); width: 100%; min-width: 0; max-width: 520px; margin: auto 0; }
+.pl-cover-content > * { animation: plRise 0.7s var(--pl-ease) both; }
+.pl-cover-content .hb-overline { margin: var(--space-4) 0 0; }
+
+/* Texto + escena */
+.pl-slide > .pl-split { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--space-6); align-items: center; }
+.pl-text { display: grid; gap: var(--space-4); }
+.pl-note { padding: var(--space-3) var(--space-4); border-left: 3px solid var(--hb-purple); border-radius: 0 var(--radius-md) var(--radius-md) 0; background: var(--hb-gray-850); color: var(--color-text-muted); }
+.pl-note strong { color: var(--color-text); }
+.pl-stage { display: grid; justify-items: center; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--hb-navy); }
+.pl-stage svg { width: 100%; max-height: 320px; }
+.pl-bar { transform-box: fill-box; transform-origin: bottom; animation: plGrow 0.7s var(--pl-ease) both; animation-delay: var(--d, 0s); }
+@keyframes plGrow { from { transform: scaleY(0); } }
+
+/* Tarjetas que se descubren */
+.pl-slide > .pl-cards { flex: 1 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.pl-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 2px dashed var(--color-border-strong);
+  border-radius: var(--radius-card);
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+.pl-card:hover { border-color: var(--c); }
+.pl-card:focus-visible { border-radius: var(--radius-card); }
+.pl-card-em { font-size: 2rem; line-height: 1.2; }
+.pl-card-h { font-size: 1.1rem; font-weight: var(--fw-bold); color: var(--c); }
+.pl-card-t { font-size: 1rem; line-height: 1.45; visibility: hidden; }
+.pl-card.is-open { border: 2px solid transparent; background: var(--color-surface-raised); cursor: default; }
+.pl-card.is-open .pl-card-t { visibility: visible; animation: plRise 0.5s var(--pl-ease) both; }
+
+/* Reto */
+.pl-quiz { display: grid; gap: var(--space-4); }
+.pl-q { padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--hb-gray-850); }
+.pl-q-t { font-weight: var(--fw-bold); margin-bottom: var(--space-3); }
+.pl-opts { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.pl-opt { padding: 8px 16px; border: 1.5px solid var(--color-border-strong); border-radius: var(--radius-chip); background: transparent; color: var(--color-text); font: var(--fw-semibold) 0.95rem var(--font-sans); cursor: pointer; }
+.pl-opt:hover:not(:disabled) { border-color: var(--pl-accent); }
+.pl-opt:disabled { cursor: default; opacity: 0.55; }
+.pl-opt.is-ok { opacity: 1; border-color: var(--color-success); color: var(--color-success); }
+.pl-opt.is-bad { opacity: 1; border-color: var(--color-error); color: var(--color-error); }
+.pl-why { min-height: 1.5em; margin-top: var(--space-3); font-size: 0.95rem; line-height: 1.5; color: var(--color-text-muted); }
+.pl-score { margin-top: var(--space-4); font-weight: var(--fw-bold); color: var(--pl-accent); text-align: center; }
+
+/* -------------------------------------------------------------------------
+   RESPONSIVO
+   ------------------------------------------------------------------------- */
+
+@media (max-width: 600px) {
+  .pl-slide > .pl-split { grid-template-columns: 1fr; gap: var(--space-4); }
+}
+
+@media (max-width: 480px) {
+  body { padding: var(--space-2) 0; }
+  body > .wrap { padding: 0 var(--space-2); }
+  .pl-dot { padding: 3px 9px; font-size: 0.68rem; }
+  .pl-slide { padding: var(--space-4); }
+  .pl-title { font-size: 1.45rem; overflow-wrap: anywhere; }
+  .pl-title--xl { font-size: 2.1rem; }
+  .pl-lead { font-size: 1rem; }
+  .pl-lbl { display: none; }
+  .pl-controls .hb-btn { padding: var(--space-2) var(--space-4); }
+  .pl-slide > .pl-cards { grid-template-columns: 1fr; }
+  .pl-card { padding: var(--space-3) var(--space-4); }
+  .pl-card-em { font-size: 1.5rem; }
+  .pl-card-t { display: none; }
+  .pl-card.is-open .pl-card-t { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+  }
+}

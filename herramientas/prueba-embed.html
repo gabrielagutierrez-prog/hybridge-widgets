@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Probador del recuadro del Hub</title>
+<style>
+  body { margin: 0; padding: 16px; background: #3a3a3a; color: #fff; font: 14px system-ui, sans-serif; }
+  form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  input { flex: 1 1 260px; padding: 6px 10px; }
+  button { padding: 6px 12px; cursor: pointer; }
+  .fila { display: flex; gap: 16px; align-items: flex-start; overflow-x: auto; }
+  .fila div { flex: none; }
+  iframe { display: block; border: 0; border-radius: 3px; background: #000; }
+  pre { white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<!-- Uso: prueba-embed.html?widget=widgets/mi-widget/&anchos=712,271 (necesita servidor local) -->
+<form id="f">
+  <label for="ruta">Widget:</label>
+  <input id="ruta">
+  <button>Abrir</button>
+  <button type="button" data-a="712,271">Laptop y celular</button>
+  <button type="button" data-a="808,649">Monitor y tablet</button>
+  <button type="button" id="medir">Medir</button>
+</form>
+<pre id="res"></pre>
+<div class="fila" id="fila"></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const ruta = document.getElementById('ruta');
+  const fila = document.getElementById('fila');
+  ruta.value = q.get('widget') || 'referencia/plantilla-base/';
+
+  function cargar(anchos) {
+    document.getElementById('res').textContent = '';
+    fila.innerHTML = '';
+    anchos.split(',').forEach((a) => {
+      const caja = document.createElement('div');
+      const marco = document.createElement('iframe');
+      marco.width = +a;
+      marco.height = 750;   // alto fijo del Hub
+      marco.src = new URL('../' + ruta.value.replace(/^\/+/, ''), location.href);
+      caja.append(a + ' × 750', marco);
+      fila.append(caja);
+    });
+  }
+
+  // Recorre las pantallas con go(i) y reporta cuánto se desborda cada una
+  function medir() {
+    const texto = [...document.querySelectorAll('iframe')].map((m) => {
+      const w = m.contentWindow, d = m.contentDocument;
+      const pantallas = [...d.querySelectorAll('main > section')];
+      const varias = pantallas.length > 1 && typeof w.go === 'function';
+      const lista = varias ? pantallas : [d.scrollingElement];
+      return m.width + ' px\n' + lista.map((s, i) => {
+        if (varias) w.go(i);
+        const v = s.scrollHeight - s.clientHeight, h = s.scrollWidth - s.clientWidth;
+        return `  ${i + 1}. ${s.dataset?.title || s.dataset?.name || 'Pantalla'}: ${v ? 'scroll vertical de ' + v + ' px' : 'cabe completa'}${h > 0 ? ' · SE SALE ' + h + ' px A LO ANCHO' : ''}`;
+      }).join('\n');
+    }).join('\n');
+    document.getElementById('res').textContent = texto;
+    return texto;
+  }
+
+  document.getElementById('f').onsubmit = (e) => { e.preventDefault(); cargar('712,271'); };
+  document.querySelectorAll('[data-a]').forEach((b) => { b.onclick = () => cargar(b.dataset.a); });
+  document.getElementById('medir').onclick = medir;
+  cargar(q.get('anchos') || '712,271');
+</script>
+</body>
+</html>

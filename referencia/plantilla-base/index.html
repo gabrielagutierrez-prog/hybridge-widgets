@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- CAMBIAR en cada widget: título, descripción y URL -->
+  <title>Título del widget · Hybridge</title>
+  <meta name="description" content="Descripción de una frase.">
+  <link rel="canonical" href="https://gabrielagutierrez-prog.github.io/hybridge-widgets/widgets/NOMBRE/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hybridge">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Título del widget">
+  <meta property="og:description" content="Descripción de una frase.">
+  <meta property="og:url" content="https://gabrielagutierrez-prog.github.io/hybridge-widgets/widgets/NOMBRE/">
+
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="widget.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- Navegación: la genera script.js a partir de data-title -->
+  <nav class="pl-nav" id="plNav" aria-label="Secciones"></nav>
+
+  <main class="pl-deck">
+
+    <!-- PORTADA -->
+    <section class="pl-slide pl-cover" data-title="Inicio">
+      <div class="pl-cover-content">
+        <hybridge-logo fill="#FFFFFF" width="120px"></hybridge-logo>
+        <span class="hb-overline">Materia · Tema</span>
+        <h1 class="pl-title pl-title--xl">Título del widget</h1>
+        <p class="pl-lead">Una o dos frases que despierten curiosidad y digan qué va a hacer el alumno.</p>
+        <button type="button" class="hb-btn hb-btn-primary" id="plStart">Comenzar →</button>
+      </div>
+    </section>
+
+    <!-- TEXTO + ESCENA: dos columnas; en celular se apilan -->
+    <section class="pl-slide" data-title="Concepto">
+      <span class="hb-overline">La idea central</span>
+      <h2 class="pl-title">Texto y escena animada</h2>
+      <div class="pl-split">
+        <div class="pl-text">
+          <p>Explicación breve con las <strong>palabras clave</strong> resaltadas.</p>
+          <p>La escena de al lado demuestra la idea. El texto no repite lo que ya se ve.</p>
+          <p class="pl-note"><strong>Dato:</strong> un recuadro para información adicional.</p>
+        </div>
+        <div class="pl-stage">
+          <svg viewBox="0 0 320 240" id="plScene" aria-hidden="true"></svg>
+          <button type="button" class="hb-btn hb-btn-ghost" id="plReplay">↻ Repetir</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TARJETAS QUE SE DESCUBREN: se generan desde CARDS -->
+    <section class="pl-slide" data-title="Explora">
+      <span class="hb-overline">Toca cada tarjeta</span>
+      <h2 class="pl-title">Tarjetas que se descubren</h2>
+      <div class="pl-cards" id="plCards"></div>
+    </section>
+
+    <!-- RETO: se genera desde QUIZ -->
+    <section class="pl-slide" data-title="Reto">
+      <span class="hb-overline">Pon a prueba lo aprendido</span>
+      <h2 class="pl-title">Reto final</h2>
+      <div class="pl-quiz" id="plQuiz"></div>
+      <p class="pl-score" id="plScore" aria-live="polite"></p>
+    </section>
+
+  </main>
+
+  <!-- Controles inferiores -->
+  <div class="pl-controls">
+    <button type="button" class="hb-btn hb-btn-ghost" id="plPrev" aria-label="Anterior">←<span class="pl-lbl"> Anterior</span></button>
+    <span class="pl-count" id="plCount"></span>
+    <button type="button" class="hb-btn hb-btn-primary" id="plNext" aria-label="Siguiente"><span class="pl-lbl">Siguiente </span>→</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+<script src="../../scripts/hybridge-logo.js"></script>
+</body>
+</html>
