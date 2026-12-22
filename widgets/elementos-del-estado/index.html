@@ -35,7 +35,7 @@
           <hybridge-logo fill="#FFFFFF" width="120px"></hybridge-logo>
           <span class="hb-overline">El Estado y la garantía de derechos</span>
           <h1 class="ee-title ee-title--xl">Los 4 elementos del Estado</h1>
-          <p class="ee-lead">Ya sabes cómo se llaman. Ahora descubre cómo funcionan… ¡con un torneo de tu prepa!</p>
+          <p class="ee-lead">Un país es mucho más que su gobierno. Descubre qué es cada elemento y por qué hacen falta los cuatro.</p>
           <button type="button" class="hb-btn hb-btn-primary" id="eeStart">Comenzar →</button>
         </div>
         <div class="ee-wheel ee-wheel--deco ee-cover-art" data-wheel aria-hidden="true"></div>
@@ -46,11 +46,13 @@
     <!-- EL ESTADO: cada elemento ilumina su parte de la definición -->
     <section class="ee-slide" data-title="El Estado">
       <div class="ee-split">
-        <div class="ee-text">
+        <div class="ee-head">
           <span class="hb-overline">Punto de partida</span>
           <h2 class="ee-title">¿Qué es el Estado?</h2>
           <p class="ee-def" id="eeDef">El Estado es una entidad que <span data-k="sob">ejerce el poder</span> sobre <span data-k="pob">una población</span> en <span data-k="ter">un territorio definido</span>, con <span data-k="gob">un gobierno que administra sus instituciones</span>.</p>
-          <p class="ee-todo"><span aria-hidden="true">👆</span> Los cuatro elementos están escondidos en esta definición. Toca cada uno para encontrarlo.</p>
+        </div>
+        <div class="ee-text">
+          <p class="ee-todo"><span aria-hidden="true">👆</span> El Estado se forma con cuatro elementos. Toca cada uno para conocerlo y ver dónde aparece en la definición.</p>
         </div>
         <div class="ee-wheel" id="eeWheel"></div>
         <div class="ee-fb"><span class="ee-num" id="eeWheelN"></span><p id="eeWheelMsg" aria-live="polite"></p></div>
@@ -60,11 +62,13 @@
     <!-- POBLACIÓN -->
     <section class="ee-slide" data-title="Población" style="--c:var(--ee-pob)">
       <div class="ee-split">
-        <div class="ee-text">
+        <div class="ee-head">
           <span class="hb-overline">Elemento 1 de 4</span>
           <h2 class="ee-title">Población</h2>
           <p class="ee-def">Es el conjunto de personas que viven en el territorio del Estado.</p>
-          <p class="ee-plain"><strong>En un torneo:</strong> son todas las personas que participan.<br><strong>En un país:</strong> eres tú, tu familia, tus vecinos y toda la gente que vive en él.</p>
+        </div>
+        <div class="ee-text">
+          <ul class="ee-plain"><li><strong>En pocas palabras:</strong> eres tú, tu familia, tus vecinos y toda la gente que vive en el país.</li><li><strong>Como en un torneo:</strong> son quienes participan.</li><li><strong>En México:</strong> somos más de 126 millones de personas (Censo 2020, INEGI).</li></ul>
           <p class="ee-todo"><span aria-hidden="true">👆</span> Toca a quienes son población de este país imaginario.</p>
         </div>
         <div class="ee-stage" id="eePob">
@@ -72,18 +76,20 @@
             <path class="ee-land" d="M70 90C110 50 190 60 225 85C275 110 280 170 262 220C250 275 225 330 165 335C100 340 55 300 48 240C40 180 35 125 70 90Z"/>
           </svg>
         </div>
-        <div class="ee-fb"><span class="ee-num" id="eePobN"></span><p id="eePobMsg" aria-live="polite"></p></div>
+        <div class="ee-fb"><span class="ee-num" id="eePobN"></span><p id="eePobMsg" aria-live="polite"></p><div class="ee-check" id="eePobCheck"></div></div>
       </div>
     </section>
 
     <!-- TERRITORIO -->
     <section class="ee-slide" data-title="Territorio" style="--c:var(--ee-ter)">
       <div class="ee-split">
-        <div class="ee-text">
+        <div class="ee-head">
           <span class="hb-overline">Elemento 2 de 4</span>
           <h2 class="ee-title">Territorio</h2>
           <p class="ee-def">Es el espacio geográfico sobre el que el Estado tiene autoridad.</p>
-          <p class="ee-plain"><strong>En un torneo:</strong> es la cancha; las líneas marcan hasta dónde se juega.<br><strong>En un país:</strong> las fronteras marcan hasta dónde valen sus leyes.</p>
+        </div>
+        <div class="ee-text">
+          <ul class="ee-plain"><li><strong>En pocas palabras:</strong> es el lugar donde valen las leyes del país.</li><li><strong>Como en un torneo:</strong> es la cancha, con sus líneas.</li><li><strong>En México:</strong> incluye las 32 entidades federativas, las islas y los mares del país.</li></ul>
           <p class="ee-todo"><span aria-hidden="true">👆</span> ¿Es solo la tierra que pisas? Toca cada zona.</p>
         </div>
         <div class="ee-stage" id="eeTer">
@@ -99,19 +105,21 @@
             <ellipse cx="212" cy="374" rx="42" ry="12" fill="#17110D"/>
           </svg>
         </div>
-        <div class="ee-fb"><span class="ee-num" id="eeTerN"></span><p id="eeTerMsg" aria-live="polite"></p></div>
+        <div class="ee-fb"><span class="ee-num" id="eeTerN"></span><p id="eeTerMsg" aria-live="polite"></p><div class="ee-check" id="eeTerCheck"></div></div>
       </div>
     </section>
 
     <!-- GOBIERNO -->
     <section class="ee-slide" data-title="Gobierno" style="--c:var(--ee-gob)">
       <div class="ee-split">
-        <div class="ee-text">
+        <div class="ee-head">
           <span class="hb-overline">Elemento 3 de 4</span>
           <h2 class="ee-title">Gobierno</h2>
           <p class="ee-def">Es el conjunto de instituciones que administran el Estado.</p>
-          <p class="ee-plain"><strong>En un torneo:</strong> es el comité que organiza los partidos y resuelve problemas.<br><strong>En un país:</strong> son las instituciones que organizan la vida pública.</p>
-          <p class="ee-todo"><span aria-hidden="true">👆</span> En México hay tres poderes. Toca cada uno para ver qué hace.</p>
+        </div>
+        <div class="ee-text">
+          <ul class="ee-plain"><li><strong>En pocas palabras:</strong> son las organizaciones públicas que ponen orden y dan servicios.</li><li><strong>Como en un torneo:</strong> es el comité organizador.</li><li><strong>En México:</strong> lo forman instituciones como la Presidencia, el Congreso y los tribunales.</li></ul>
+          <p class="ee-todo"><span aria-hidden="true">👆</span> El gobierno se divide en tres poderes. Toca cada uno para ver qué hace.</p>
         </div>
         <div class="ee-stage" id="eeGob">
           <svg viewBox="0 0 320 400" aria-hidden="true">
@@ -119,18 +127,20 @@
             <g class="ee-results" text-anchor="middle" font-size="46"><text x="70" y="352">📜</text><text x="160" y="352">🏥</text><text x="250" y="352">🤝</text></g>
           </svg>
         </div>
-        <div class="ee-fb"><span class="ee-num" id="eeGobN"></span><p id="eeGobMsg" aria-live="polite"></p></div>
+        <div class="ee-fb"><span class="ee-num" id="eeGobN"></span><p id="eeGobMsg" aria-live="polite"></p><div class="ee-check" id="eeGobCheck"></div></div>
       </div>
     </section>
 
     <!-- SOBERANÍA -->
     <section class="ee-slide" data-title="Soberanía" style="--c:var(--ee-sob)">
       <div class="ee-split ee-split--sob">
-        <div class="ee-text">
+        <div class="ee-head">
           <span class="hb-overline">Elemento 4 de 4</span>
           <h2 class="ee-title">Soberanía</h2>
           <p class="ee-def">Es la capacidad del Estado para ejercer autoridad suprema en su territorio.</p>
-          <p class="ee-plain"><strong>En un torneo:</strong> nadie de otra escuela puede llegar a cambiar las reglas.<br><strong>En un país:</strong> ningún otro país puede imponerle las suyas.</p>
+        </div>
+        <div class="ee-text">
+          <ul class="ee-plain"><li><strong>En pocas palabras:</strong> el país decide por sí mismo y nadie de afuera le da órdenes.</li><li><strong>Como en un torneo:</strong> nadie de otra escuela cambia las reglas.</li><li><strong>En México:</strong> la soberanía reside en el pueblo, según el artículo 39 de la Constitución.</li></ul>
           <p class="ee-todo"><span aria-hidden="true">👆</span> ¿Quién decide aquí? Prueba las dos situaciones.</p>
         </div>
         <div class="ee-acts">
@@ -138,7 +148,7 @@
           <button type="button" class="ee-act" data-sob="ajena"><span aria-hidden="true">✉️</span> Otro Estado da una orden</button>
         </div>
         <div class="ee-stage ee-stage--sm"><svg viewBox="0 0 320 400" id="eeSob" aria-hidden="true"></svg></div>
-        <div class="ee-fb"><p id="eeSobMsg" aria-live="polite"></p></div>
+        <div class="ee-fb"><span class="ee-num" id="eeSobN"></span><p id="eeSobMsg" aria-live="polite"></p><div class="ee-check" id="eeSobCheck"></div></div>
       </div>
     </section>
 

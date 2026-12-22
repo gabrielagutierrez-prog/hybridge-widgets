@@ -112,22 +112,24 @@ body > .wrap {
 .ee-split {
   flex: 1 0 auto !important;
   display: grid;
-  grid-template: "text stage" auto "fb stage" auto / minmax(0, 1fr) minmax(0, 1.12fr);
+  grid-template: "head head" auto "text stage" auto "fb stage" 1fr / minmax(0, 1.12fr) minmax(0, 1fr);
   align-content: center;
   column-gap: var(--space-6);
   row-gap: var(--space-4);
 }
-.ee-text { grid-area: text; display: grid; gap: var(--space-4); align-content: end; }
-.ee-text .hb-overline { margin: 0 0 calc(-1 * var(--space-2)); color: var(--color-text-muted); }
+.ee-head { grid-area: head; display: grid; gap: var(--space-2); }
+.ee-text { grid-area: text; display: grid; gap: var(--space-3); align-content: start; }
+.ee-head .hb-overline { margin: 0; color: var(--color-text-muted); }
+.ee-head .ee-def { margin-top: 4px; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: color-mix(in srgb, var(--c) 16%, var(--hb-black)); }
 .ee-def { font-size: 1.2rem; font-weight: var(--fw-semibold); line-height: 1.45; }
-.ee-plain { line-height: 1.5; }
+.ee-plain { display: grid; gap: 6px; list-style: none; line-height: 1.45; }
 .ee-plain strong { color: var(--c); }
 .ee-todo { color: var(--color-text-muted); line-height: 1.5; }
 
-.ee-stage { grid-area: stage; position: relative; align-self: center; width: 100%; aspect-ratio: 4 / 5; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--hb-navy); overflow: hidden; }
+.ee-stage { grid-area: stage; position: relative; align-self: start; justify-self: center; width: 100%; max-width: 310px; aspect-ratio: 4 / 5; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--hb-navy); overflow: hidden; }
 .ee-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 
-.ee-fb { grid-area: fb; min-height: 9.5rem; padding: var(--space-3) var(--space-4); border-left: 3px solid var(--c); border-radius: 0 var(--radius-md) var(--radius-md) 0; background: var(--hb-gray-850); line-height: 1.5; }
+.ee-fb { grid-area: fb; align-self: start; min-height: 8rem; padding: var(--space-3) var(--space-4); border-left: 3px solid var(--c); border-radius: 0 var(--radius-md) var(--radius-md) 0; background: var(--hb-gray-850); line-height: 1.5; }
 .ee-fb strong { color: var(--c); }
 .ee-num { display: inline-block; margin-bottom: 4px; font-size: var(--fs-caption); font-weight: var(--fw-bold); color: var(--color-text-muted); }
 .ee-num.is-full { color: var(--c); }
@@ -152,6 +154,18 @@ button.ee-petal.is-on { background: var(--c); color: var(--hb-black); }
 @keyframes eeSpin { from { transform: rotate(-360deg) scale(0.4); } }
 .ee-def [data-k] { border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-color 0.4s ease, color 0.4s ease; }
 .ee-def [data-k].is-on { box-shadow: -1px 0 0 1px var(--c); background: var(--c); color: var(--hb-black); }
+
+/* Pregunta rápida */
+.ee-check { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.ee-check:not(:empty) { margin-top: var(--space-2); }
+.ee-mini { padding: 6px 12px; border: 1.5px solid var(--c); border-radius: var(--radius-md); background: transparent; color: var(--color-text); font: var(--fw-bold) 0.95rem/1.3 var(--font-sans); text-align: left; cursor: pointer; }
+.ee-mini:hover:not(:disabled) { background: color-mix(in srgb, var(--c) 22%, transparent); }
+.ee-mini:focus-visible { border-radius: var(--radius-md); }
+.ee-mini:disabled { border: 1.5px dashed var(--color-error); color: var(--color-text-muted); cursor: default; }
+.ee-mini--go { background: var(--c); color: var(--hb-black); animation: eeRise 0.5s var(--ee-ease) both; }
+.ee-mini--go:hover:not(:disabled) { background: var(--c); filter: brightness(1.12); }
+.ee-fb .ee-good { color: var(--color-success); }
+.ee-fb .ee-wrong { color: var(--color-error); }
 
 /* País imaginario */
 .ee-land { fill: rgba(255, 255, 255, 0.07); stroke: var(--c); stroke-width: 3; stroke-dasharray: 9 7; transition: fill 0.4s ease; }
@@ -195,10 +209,9 @@ button.ee-petal.is-on { background: var(--c); color: var(--hb-black); }
 
 /* Soberanía */
 /* Los botones van bajo el dibujo para que todo quepa a 712 px */
-.ee-split--sob { grid-template-areas: "text stage" "fb acts"; }
-.ee-split--sob .ee-text { align-content: center; }
-.ee-split--sob .ee-stage { max-width: 300px; justify-self: center; }
-.ee-acts { grid-area: acts; display: grid; gap: var(--space-2); align-content: center; }
+.ee-split--sob { grid-template-areas: "head head" "text stage" "fb acts"; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); row-gap: var(--space-3); }
+.ee-split--sob .ee-stage { max-width: 180px; }
+.ee-acts { grid-area: acts; display: grid; gap: var(--space-2); align-content: start; }
 .ee-act { padding: 9px 14px; border: 1.5px solid var(--color-border-strong); border-radius: var(--radius-md); background: transparent; color: var(--color-text); font: var(--fw-semibold) 1rem/1.3 var(--font-sans); text-align: left; cursor: pointer; }
 .ee-act:hover, .ee-act.is-on { border-color: var(--c); }
 .ee-act.is-on { background: rgba(192, 124, 255, 0.16); }
@@ -275,12 +288,18 @@ button.ee-petal.is-on { background: var(--c); color: var(--hb-black); }
    RESPONSIVO
    ------------------------------------------------------------------------- */
 
+/* Tablet: columna de texto más ancha para que no crezca hacia abajo */
+@media (min-width: 600px) and (max-width: 700px) {
+  .ee-split { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); row-gap: var(--space-3); }
+  .ee-split--sob .ee-stage { max-width: 165px; }
+}
+
 @media (max-width: 599px) {
   .ee-cover-grid { grid-template-columns: 1fr; }
   .ee-cover-art { max-width: 200px; margin: 0 auto; }
   .ee-split > .ee-wheel { max-width: 300px; justify-self: center; }
-  .ee-split { grid-template: "text" auto "stage" auto "fb" auto / minmax(0, 1fr); align-content: start; }
-  .ee-split--sob { grid-template: "text" auto "acts" auto "stage" auto "fb" auto / minmax(0, 1fr); }
+  .ee-split { grid-template: "head" auto "text" auto "stage" auto "fb" auto / minmax(0, 1fr); align-content: start; }
+  .ee-split--sob { grid-template: "head" auto "text" auto "acts" auto "stage" auto "fb" auto / minmax(0, 1fr); }
   .ee-stage { max-width: 340px; justify-self: center; }
   .ee-fb { min-height: 8rem; }
 }
