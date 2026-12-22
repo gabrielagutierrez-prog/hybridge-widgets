@@ -21,6 +21,14 @@ const ELEMENTS = {
     miss: 'Sin soberanía, alguien más podría decidir lo que pasa en su territorio.' },
 };
 
+// Orden de la rueda: como en la infografía original
+const WHEEL = [
+  { k: 'pob', h: 'Población',  t: 'Responde a la pregunta «¿quiénes?»: las personas.' },
+  { k: 'ter', h: 'Territorio', t: 'Responde a la pregunta «¿dónde?»: el espacio.' },
+  { k: 'gob', h: 'Gobierno',   t: 'Responde a la pregunta «¿quién administra?»: las instituciones.' },
+  { k: 'sob', h: 'Soberanía',  t: 'Responde a la pregunta «¿con qué autoridad?»: ese poder es supremo en su territorio.' },
+];
+
 // x, y: posición sobre el dibujo de 320 × 400. in: vive dentro del territorio
 const PEOPLE = [
   { em: '👧🏽', n: 'Niña',               x: 112, y: 122, in: true,  t: 'Una niña también es población: cuentan todas las edades.' },
@@ -133,6 +141,27 @@ explore({
   },
 });
 
+// La misma rueda sirve de adorno en la portada y en el cierre
+const HUB = '<span class="ee-hub"><b>El<br>Estado</b></span>';
+const petal = (tag, w, i) => `<${tag} class="ee-petal" style="--c:${ELEMENTS[w.k].c};--d:${0.2 + i * 0.18}s"><span aria-hidden="true">${ELEMENTS[w.k].em}</span><b>${i + 1}. ${w.h}</b></${tag}>`;
+const wheelDeco = WHEEL.map((w, i) => petal('span', w, i)).join('') + HUB;
+document.querySelector('[data-wheel]').innerHTML = wheelDeco;
+
+$('eeWheel').innerHTML = HUB;
+explore({
+  stage: $('eeWheel'), items: WHEEL, num: $('eeWheelN'), msg: $('eeWheelMsg'), total: WHEEL.length,
+  start: 'Las palabras se iluminan con el color de cada elemento.',
+  done: '¡Encontraste los cuatro!',
+  html: (w, i) => petal('button', w, i).replace('<button', '<button type="button"'),
+  onTap: (b, w) => {
+    b.classList.add('is-on');
+    const word = $('eeDef').querySelector(`[data-k="${w.k}"]`);
+    word.style.setProperty('--c', ELEMENTS[w.k].c);
+    word.classList.add('is-on');
+    return true;
+  },
+});
+
 const wires = [...document.querySelectorAll('.ee-wires path')];
 const results = [...document.querySelectorAll('.ee-results text')];
 explore({
@@ -183,7 +212,7 @@ function renderQuiz() {
       <div class="ee-result">
         <p class="ee-score" role="status">${hits} de ${QUIZ.length}</p>
         <p>${hits === QUIZ.length ? '¡Excelente! Reconoces los cuatro elementos.' : 'aciertos al primer intento. Repasa las definiciones y vuelve a intentarlo si quieres.'}</p>
-        <p>Pasa a la siguiente pantalla para ver cómo se unen.</p>
+        <p>Pasa a la siguiente pantalla para llevarte la idea principal.</p>
         <button type="button" class="hb-btn hb-btn-ghost" id="eeAgain">↻ Repetir reto</button>
       </div>`;
     $('eeAgain').addEventListener('click', () => { qi = 0; hits = 0; renderQuiz(); });
@@ -221,7 +250,7 @@ function renderQuiz() {
 renderQuiz();
 
 /* -------------------------------------------------------------------------
-   CIERRE: el Estado como edificio; se quita una pieza a la vez
+   UNIÓN: el Estado como edificio; se quita una pieza a la vez
    ------------------------------------------------------------------------- */
 
 const FULL = '✓ Con los cuatro elementos, el Estado está completo.';
@@ -243,8 +272,19 @@ function renderBuild() {
 }
 
 /* -------------------------------------------------------------------------
-   NAVEGACIÓN
+   CIERRE: se vuelve a dibujar para repetir la animación
    ------------------------------------------------------------------------- */
+
+function playEnd() {
+  const colors = WHEEL.map((w) => ELEMENTS[w.k].c);
+  const bits = Array.from({ length: 28 }, (_, i) =>
+    `<i style="--c:${colors[i % 4]};--x:${(i * 37) % 100}%;--d:${0.9 + (i % 7) * 0.12}s;--r:${(i * 83) % 360}deg"></i>`).join('');
+  $('eeParty').innerHTML = `<div class="ee-wheel ee-wheel--deco">${wheelDeco}</div>${bits}`;
+}
+$('eeReplay').addEventListener('click', playEnd);
+
+/* -------------------------------------------------------------------------
+   NAVEGACIÓN   ------------------------------------------------------------------------- */
 
 let current = 0;
 
@@ -267,6 +307,7 @@ function go(i) {
   $('eeNext').disabled = i === slides.length - 1;
   if (slides[i].contains($('eeSob'))) playSob('inicio');
   if (slides[i].contains($('eeBuild'))) renderBuild();
+  if (slides[i].contains($('eeParty'))) playEnd(); else $('eeParty').innerHTML = '';
 }
 
 dots.forEach((d, i) => d.addEventListener('click', () => go(i)));

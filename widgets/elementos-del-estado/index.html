@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Los elementos del Estado · Hybridge</title>
+  <title>Los 4 elementos del Estado · Hybridge</title>
   <meta name="description" content="Descubre los cuatro elementos que forman un Estado: población, territorio, gobierno y soberanía.">
   <link rel="canonical" href="https://gabrielagutierrez-prog.github.io/hybridge-widgets/widgets/elementos-del-estado/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hybridge">
   <meta property="og:locale" content="es_MX">
-  <meta property="og:title" content="Los elementos del Estado">
+  <meta property="og:title" content="Los 4 elementos del Estado">
   <meta property="og:description" content="Descubre los cuatro elementos que forman un Estado: población, territorio, gobierno y soberanía.">
   <meta property="og:url" content="https://gabrielagutierrez-prog.github.io/hybridge-widgets/widgets/elementos-del-estado/">
 
@@ -33,18 +33,28 @@
       <div class="ee-cover-grid">
         <div class="ee-cover-content">
           <hybridge-logo fill="#FFFFFF" width="120px"></hybridge-logo>
-          <h1 class="ee-title ee-title--xl">Los elementos del Estado</h1>
-          <p class="ee-lead">Un torneo de tu prepa necesita participantes, cancha, organizadores y reglas propias. Un Estado también necesita cuatro elementos. ¿Cuáles son?</p>
+          <span class="hb-overline">El Estado y la garantía de derechos</span>
+          <h1 class="ee-title ee-title--xl">Los 4 elementos del Estado</h1>
+          <p class="ee-lead">Ya sabes cómo se llaman. Ahora descubre cómo funcionan… ¡con un torneo de tu prepa!</p>
           <button type="button" class="hb-btn hb-btn-primary" id="eeStart">Comenzar →</button>
         </div>
-        <svg class="ee-cover-art" viewBox="0 0 300 280" aria-hidden="true">
-          <path class="ee-piece" style="--d:1s" d="M150 20 L280 100 H20 Z" fill="#C07CFF"/>
-          <g class="ee-piece" style="--d:.7s" fill="#FFB1D2"><rect x="40" y="110" width="46" height="110" rx="6"/><rect x="94" y="110" width="46" height="110" rx="6"/></g>
-          <g class="ee-piece" style="--d:.5s" fill="#A9F8FB"><rect x="160" y="110" width="46" height="110" rx="6"/><rect x="214" y="110" width="46" height="110" rx="6"/></g>
-          <rect class="ee-piece" style="--d:.2s" x="15" y="230" width="270" height="34" rx="8" fill="#2EE6A0"/>
-        </svg>
+        <div class="ee-wheel ee-wheel--deco ee-cover-art" data-wheel aria-hidden="true"></div>
       </div>
-      <p class="ee-note"><strong>Ojo:</strong> aquí «Estado» se refiere a un país organizado políticamente, no a una entidad como Jalisco u Oaxaca.</p>
+      <p class="ee-note"><strong>Ojo:</strong> aquí «Estado» es un país organizado políticamente, no uno de los estados de la república, como Jalisco u Oaxaca.</p>
+    </section>
+
+    <!-- EL ESTADO: cada elemento ilumina su parte de la definición -->
+    <section class="ee-slide" data-title="El Estado">
+      <div class="ee-split">
+        <div class="ee-text">
+          <span class="hb-overline">Punto de partida</span>
+          <h2 class="ee-title">¿Qué es el Estado?</h2>
+          <p class="ee-def" id="eeDef">El Estado es una entidad que <span data-k="sob">ejerce el poder</span> sobre <span data-k="pob">una población</span> en <span data-k="ter">un territorio definido</span>, con <span data-k="gob">un gobierno que administra sus instituciones</span>.</p>
+          <p class="ee-todo"><span aria-hidden="true">👆</span> Los cuatro elementos están escondidos en esta definición. Toca cada uno para encontrarlo.</p>
+        </div>
+        <div class="ee-wheel" id="eeWheel"></div>
+        <div class="ee-fb"><span class="ee-num" id="eeWheelN"></span><p id="eeWheelMsg" aria-live="polite"></p></div>
+      </div>
     </section>
 
     <!-- POBLACIÓN -->
@@ -132,6 +142,16 @@
       </div>
     </section>
 
+    <!-- UNIÓN: el Estado como edificio -->
+    <section class="ee-slide ee-end" data-title="Unión">
+      <span class="hb-overline">Los cuatro juntos</span>
+      <h2 class="ee-title">La unión hace al Estado</h2>
+      <p class="ee-def">La unión de estos cuatro elementos fundamentales constituye la base jurídica y política de un Estado soberano.</p>
+      <p class="ee-todo"><span aria-hidden="true">👆</span> ¿Qué pasa si falta un elemento? Toca una pieza para quitarla.</p>
+      <div class="ee-build" id="eeBuild"></div>
+      <p class="ee-endmsg" id="eeEndMsg" aria-live="polite"></p>
+    </section>
+
     <!-- RETO: se genera desde QUIZ -->
     <section class="ee-slide" data-title="Reto">
       <span class="hb-overline">Pon a prueba lo aprendido</span>
@@ -140,13 +160,12 @@
     </section>
 
     <!-- CIERRE -->
-    <section class="ee-slide ee-end" data-title="Cierre">
+    <section class="ee-slide ee-end ee-final" data-title="Cierre">
       <span class="hb-overline">Para recordar</span>
       <p class="ee-phrase">El Estado no es solo el gobierno; es toda la estructura que permite que una sociedad funcione y se desarrolle.</p>
       <p>Así como un torneo es más que su comité organizador, un país es más que las personas que lo gobiernan.</p>
-      <p class="ee-todo"><span aria-hidden="true">👆</span> ¿Qué pasa si falta un elemento? Toca una pieza para quitarla.</p>
-      <div class="ee-build" id="eeBuild"></div>
-      <p class="ee-endmsg" id="eeEndMsg" aria-live="polite"></p>
+      <div class="ee-party" id="eeParty" aria-hidden="true"></div>
+      <button type="button" class="hb-btn hb-btn-ghost" id="eeReplay">↻ Repetir</button>
     </section>
 
   </main>
