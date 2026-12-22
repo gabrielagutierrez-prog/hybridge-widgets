@@ -55,18 +55,6 @@ const POWERS = [
   { em: '⚖️', h: 'Judicial',    y: 41, t: 'Resuelve conflictos con base en las leyes. Lo forman los tribunales.' },
 ];
 
-// Pregunta rápida al terminar de explorar cada elemento
-const CHECKS = {
-  pob: { q: 'Alguien nació en otro país, pero vive aquí. ¿Es parte de la población?', opts: ['No', 'Sí'], ok: 1,
-    why: 'Lo que cuenta es vivir en el territorio, no dónde naciste.' },
-  ter: { q: '¿Qué abarca el territorio?', opts: ['Tierra, mar, cielo y subsuelo', 'Solo la tierra firme'], ok: 0,
-    why: 'El Estado tiene autoridad en todos esos espacios.' },
-  gob: { q: '¿Qué es el gobierno?', opts: ['Una sola persona que manda', 'Varias instituciones que administran'], ok: 1,
-    why: 'La Presidencia es la más visible, pero no trabaja sola.' },
-  sob: { q: 'Otro país exige cambiar una ley mexicana. ¿Quién decide?', opts: ['México', 'El otro país'], ok: 0,
-    why: 'Dentro de su territorio, el Estado tiene la autoridad suprema.' },
-};
-
 const SOVEREIGNTY = {
   inicio: 'La bandera marca el centro de decisión de este Estado.',
   propia: '✓ La ley se aplica en todo el territorio, porque el Estado tiene la autoridad suprema: no hay otra por encima de ella.',
@@ -108,41 +96,8 @@ function reveal(el) {
    EXPLORAR: población, territorio y gobierno comparten la misma mecánica
    ------------------------------------------------------------------------- */
 
-// Al completar la exploración ofrece la pregunta; si vuelve a explorar, se reinicia
-function makeCheck(key, num, msg, box) {
-  const c = CHECKS[key];
-  const ask = () => {
-    num.textContent = 'Pregunta rápida';
-    msg.textContent = c.q;
-    box.innerHTML = c.opts.map((o) => `<button type="button" class="ee-mini">${o}</button>`).join('');
-    const opts = [...box.children];
-    opts.forEach((b, i) => b.addEventListener('click', () => {
-      if (i === c.ok) {
-        msg.innerHTML = `<strong class="ee-good">✓ ¡Exacto!</strong> ${c.why}`;
-        num.textContent = '✓ Elemento aprendido';
-        num.classList.add('is-full');
-        box.innerHTML = '';
-      } else {
-        b.disabled = true;
-        b.textContent = `✗ ${c.opts[i]}`;
-        msg.innerHTML = `<strong class="ee-wrong">✗ Casi.</strong> ${c.q} Prueba la otra opción.`;
-      }
-      reveal(box.parentElement);
-    }));
-    opts[0].focus({ preventScroll: true });
-    reveal(box.parentElement);
-  };
-  return {
-    hide() { box.innerHTML = ''; },
-    offer() {
-      box.innerHTML = '<button type="button" class="ee-mini ee-mini--go">¿Lo aprendiste? Compruébalo →</button>';
-      box.firstElementChild.addEventListener('click', ask);
-    },
-  };
-}
-
 // total: cuántos hay que descubrir; onTap devuelve true si el toque cuenta
-function explore({ stage, items, html, num, msg, start, total, done, onTap, check }) {
+function explore({ stage, items, html, num, msg, start, total, done, onTap }) {
   stage.insertAdjacentHTML('beforeend', items.map(html).join(''));
   const found = new Set();
   const count = () => {
@@ -157,14 +112,12 @@ function explore({ stage, items, html, num, msg, start, total, done, onTap, chec
     count();
     const extra = found.size === total ? ` ${done}` : '';
     msg.innerHTML = `<strong>${items[i].h || items[i].n}.</strong> ${items[i].t}${extra}`;
-    if (check && found.size === total) check.offer();
     reveal(msg.parentElement);
   }));
 }
 
 explore({
   stage: $('eePob'), items: PEOPLE, num: $('eePobN'), msg: $('eePobMsg'), total: PEOPLE.filter((p) => p.in).length,
-  check: makeCheck('pob', $('eePobN'), $('eePobMsg'), $('eePobCheck')),
   start: 'La línea punteada es la frontera del país.',
   done: '¡Encontraste a toda la población!',
   html: (p) => `<button type="button" class="ee-person" aria-label="${p.n}" style="left:${p.x / 3.2}%;top:${p.y / 4}%"><span aria-hidden="true">${p.em}</span></button>`,
@@ -177,7 +130,6 @@ explore({
 
 explore({
   stage: $('eeTer'), items: ZONES, num: $('eeTerN'), msg: $('eeTerMsg'), total: ZONES.length,
-  check: makeCheck('ter', $('eeTerN'), $('eeTerMsg'), $('eeTerCheck')),
   start: 'Hay cuatro zonas por descubrir.',
   done: '¡Todo esto es territorio!',
   html: (z) => `<button type="button" class="ee-zone" aria-label="${z.a}" style="left:${z.x}%;top:${z.y}%;width:${z.w}%;height:${z.k}%"><span>?</span></button>`,
@@ -214,7 +166,6 @@ const wires = [...document.querySelectorAll('.ee-wires path')];
 const results = [...document.querySelectorAll('.ee-results text')];
 explore({
   stage: $('eeGob'), items: POWERS, num: $('eeGobN'), msg: $('eeGobMsg'), total: POWERS.length,
-  check: makeCheck('gob', $('eeGobN'), $('eeGobMsg'), $('eeGobCheck')),
   start: 'Una institución es una organización con una función pública, como el Congreso o los tribunales.',
   done: '¡Juntos administran el Estado!',
   html: (p) => `<button type="button" class="ee-power" style="top:${p.y}%"><span aria-hidden="true">${p.em}</span>${p.h}</button>`,
@@ -231,7 +182,6 @@ explore({
 const LAND = 'M70 90C110 50 190 60 225 85C275 110 280 170 262 220C250 275 225 330 165 335C100 340 55 300 48 240C40 180 35 125 70 90Z';
 
 const sobSeen = new Set();
-const sobCheck = makeCheck('sob', $('eeSobN'), $('eeSobMsg'), $('eeSobCheck'));
 
 function playSob(mode) {
   const ring = (d) => `<circle class="ee-ring" style="--d:${d}s" cx="155" cy="205" r="150"/>`;
@@ -249,7 +199,6 @@ function playSob(mode) {
   $('eeSobN').textContent = `${full ? '✓ ' : ''}${sobSeen.size} de 2`;
   $('eeSobN').classList.toggle('is-full', full);
   $('eeSobMsg').textContent = SOVEREIGNTY[mode];
-  if (full) sobCheck.offer(); else sobCheck.hide();
   acts.forEach((b) => b.classList.toggle('is-on', b.dataset.sob === mode));
 }
 const acts = [...document.querySelectorAll('[data-sob]')];
