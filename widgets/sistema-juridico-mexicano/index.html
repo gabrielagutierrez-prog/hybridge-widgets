@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>El sistema jurídico mexicano · Hybridge</title>
+  <meta name="description" content="Conoce qué es el sistema jurídico mexicano, sus tres niveles y por qué es importante para defender tus derechos.">
+  <link rel="canonical" href="https://gabrielagutierrez-prog.github.io/hybridge-widgets/widgets/sistema-juridico-mexicano/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hybridge">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="El sistema jurídico mexicano">
+  <meta property="og:description" content="Conoce qué es el sistema jurídico mexicano, sus tres niveles y por qué es importante para defender tus derechos.">
+  <meta property="og:url" content="https://gabrielagutierrez-prog.github.io/hybridge-widgets/widgets/sistema-juridico-mexicano/">
+
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="widget.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- Navegación: la genera script.js a partir de data-title -->
+  <nav class="sj-nav" id="sjNav" aria-label="Secciones"></nav>
+
+  <main class="sj-deck">
+
+    <!-- PORTADA -->
+    <section class="sj-slide sj-cover" data-title="Inicio">
+      <div class="sj-cover-grid">
+        <div class="sj-cover-content">
+          <hybridge-logo fill="#FFFFFF" width="120px"></hybridge-logo>
+          <span class="hb-overline">El Estado y la garantía de derechos</span>
+          <h1 class="sj-title sj-title--xl">El sistema jurídico mexicano</h1>
+          <p class="sj-lead">Ahora que sabemos que el Estado debe garantizar nuestros derechos, hablemos brevemente del sistema jurídico mexicano.</p>
+          <button type="button" class="hb-btn hb-btn-primary" id="sjStart">Comenzar →</button>
+        </div>
+        <div class="sj-rings sj-rings--deco" data-rings aria-hidden="true"></div>
+      </div>
+      <p class="sj-note"><strong>Ojo:</strong> «Estado», con mayúscula, es el país organizado políticamente. Con minúscula, «estado» es una parte del país, como Jalisco u Oaxaca.</p>
+    </section>
+
+    <!-- QUÉ ES: cruce con y sin normas -->
+    <section class="sj-slide" data-title="Qué es">
+      <div class="sj-split sj-split--acts">
+        <div class="sj-head">
+          <span class="hb-overline">Punto de partida</span>
+          <h2 class="sj-title">¿Qué es el sistema jurídico?</h2>
+          <p class="sj-def">El sistema jurídico es el conjunto de leyes y normas que regulan la convivencia en una sociedad.</p>
+        </div>
+        <div class="sj-text">
+          <ul class="sj-plain">
+            <li><strong>En pocas palabras:</strong> son las reglas que nos permiten vivir juntos y saber qué hacer si alguien no las cumple.</li>
+            <li><strong>Una norma</strong> es una regla. <strong>Una ley</strong> es una norma que aprueba el Poder Legislativo.</li>
+          </ul>
+          <p class="sj-todo"><span aria-hidden="true">👆</span> ¿Qué pasa en este cruce? Prueba las dos situaciones.</p>
+        </div>
+        <div class="sj-acts" id="sjCruceActs">
+          <button type="button" class="sj-act" data-mode="sin"><span aria-hidden="true">🚫</span> Sin normas</button>
+          <button type="button" class="sj-act" data-mode="con"><span aria-hidden="true">🚦</span> Con normas</button>
+        </div>
+        <div class="sj-stage"><svg viewBox="0 0 320 256" id="sjCruce" aria-hidden="true"></svg></div>
+        <div class="sj-fb"><span class="sj-num" id="sjCruceN"></span><p id="sjCruceMsg" aria-live="polite"></p></div>
+      </div>
+    </section>
+
+    <!-- TRES NIVELES -->
+    <section class="sj-slide" data-title="3 niveles">
+      <div class="sj-split">
+        <div class="sj-head">
+          <span class="hb-overline">Cómo se organiza</span>
+          <h2 class="sj-title">Tres niveles</h2>
+          <p class="sj-def">En México, este sistema se organiza en tres niveles: federal, estatal y municipal.</p>
+        </div>
+        <div class="sj-text">
+          <p class="sj-todo"><span aria-hidden="true">👆</span> Cada nivel abarca un espacio distinto. Toca los círculos, del más grande al más pequeño.</p>
+        </div>
+        <div class="sj-rings" id="sjRings"></div>
+        <div class="sj-fb"><span class="sj-num" id="sjRingsN"></span><p id="sjRingsMsg" aria-live="polite"></p></div>
+      </div>
+    </section>
+
+    <!-- FEDERAL -->
+    <section class="sj-slide" data-title="Federal" style="--c:var(--sj-fed)">
+      <div class="sj-split">
+        <div class="sj-head">
+          <span class="hb-overline">Nivel 1 de 3</span>
+          <h2 class="sj-title">Federal</h2>
+          <p class="sj-def">Incluye las leyes que se aplican en todo el país. Por ejemplo, la Constitución Política de los Estados Unidos Mexicanos.</p>
+        </div>
+        <div class="sj-text">
+          <ul class="sj-plain">
+            <li><strong>En pocas palabras:</strong> vale igual en Tijuana que en Mérida.</li>
+            <li><strong>Como en tu prepa:</strong> es el reglamento general, que vale para toda la escuela.</li>
+            <li><strong>Dato clave:</strong> la Constitución es la ley suprema. Ninguna otra norma puede contradecirla.</li>
+          </ul>
+          <p class="sj-todo"><span aria-hidden="true">👆</span> Toca cada ciudad para ver qué derecho protege ahí la Constitución.</p>
+        </div>
+        <div class="sj-stage" id="sjFed"><svg viewBox="0 0 320 256" aria-hidden="true"></svg></div>
+        <div class="sj-fb"><span class="sj-num" id="sjFedN"></span><p id="sjFedMsg" aria-live="polite"></p></div>
+      </div>
+    </section>
+
+    <!-- ESTATAL -->
+    <section class="sj-slide" data-title="Estatal" style="--c:var(--sj-est)">
+      <div class="sj-split">
+        <div class="sj-head">
+          <span class="hb-overline">Nivel 2 de 3</span>
+          <h2 class="sj-title">Estatal</h2>
+          <p class="sj-def">Son las leyes que se aplican dentro de cada estado. Cada estado tiene su propia constitución y leyes locales.</p>
+        </div>
+        <div class="sj-text">
+          <ul class="sj-plain">
+            <li><strong>En pocas palabras:</strong> una ley de Jalisco vale en Jalisco, no en Oaxaca.</li>
+            <li><strong>Como en tu prepa:</strong> son los acuerdos de cada grupo, que no pueden ir contra el reglamento general.</li>
+          </ul>
+          <p class="sj-todo"><span aria-hidden="true">👆</span> Toca cada estado y fíjate hasta dónde llega su ley.</p>
+        </div>
+        <div class="sj-stage" id="sjEst"><svg viewBox="0 0 320 256" aria-hidden="true"></svg></div>
+        <div class="sj-fb"><span class="sj-num" id="sjEstN"></span><p id="sjEstMsg" aria-live="polite"></p></div>
+      </div>
+    </section>
+
+    <!-- MUNICIPAL -->
+    <section class="sj-slide" data-title="Municipal" style="--c:var(--sj-mun)">
+      <div class="sj-split">
+        <div class="sj-head">
+          <span class="hb-overline">Nivel 3 de 3</span>
+          <h2 class="sj-title">Municipal</h2>
+          <p class="sj-def">Son las normas que rigen en los municipios o localidades. Estas incluyen reglamentos municipales que abordan temas concretos de la comunidad.</p>
+        </div>
+        <div class="sj-text">
+          <ul class="sj-plain">
+            <li><strong>En pocas palabras:</strong> son las reglas más cercanas a tu calle y tu colonia.</li>
+            <li><strong>Como en tu prepa:</strong> son las reglas de un lugar específico, como la biblioteca.</li>
+          </ul>
+          <p class="sj-todo"><span aria-hidden="true">👆</span> Toca los temas que puede tratar un reglamento municipal.</p>
+        </div>
+        <div class="sj-stage" id="sjMun">
+          <svg viewBox="0 0 320 256" aria-hidden="true">
+            <rect width="320" height="150" fill="#17324A"/>
+            <circle cx="286" cy="28" r="13" fill="#E2F897" opacity=".85"/>
+            <path d="M0 150V84h54v66M54 150V58h52v92M214 150V70h50v80M264 150V96h56v54" fill="#274A66"/>
+            <path d="M112 150V98l48-30l48 30v52z" fill="#35607F"/>
+            <path d="M150 150v-26h20v26z" fill="#0C1821"/>
+            <g fill="#E2F897" opacity=".7"><rect x="14" y="98" width="10" height="12"/><rect x="32" y="98" width="10" height="12"/><rect x="66" y="72" width="10" height="12"/><rect x="85" y="72" width="10" height="12"/><rect x="226" y="84" width="10" height="12"/><rect x="244" y="84" width="10" height="12"/></g>
+            <rect y="150" width="320" height="42" fill="#2A5A46"/>
+            <rect y="192" width="320" height="64" fill="#23282D"/>
+            <path d="M0 224H320" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="22 16" opacity=".4"/>
+          </svg>
+        </div>
+        <div class="sj-fb"><span class="sj-num" id="sjMunN"></span><p id="sjMunMsg" aria-live="polite"></p></div>
+      </div>
+    </section>
+
+    <!-- IMPORTANCIA: balanza -->
+    <section class="sj-slide" data-title="Importancia" style="--c:var(--sj-imp)">
+      <div class="sj-split sj-split--acts">
+        <div class="sj-head">
+          <h2 class="sj-title sj-title--sm">¿Por qué es importante el sistema jurídico?</h2>
+          <p class="sj-def">El sistema jurídico asegura que las leyes se apliquen de manera justa y equitativa. Sin él, no habría un marco legal para defender nuestros derechos ni para resolver conflictos.</p>
+        </div>
+        <div class="sj-text">
+          <ul class="sj-plain">
+            <li><strong>Equitativa</strong> quiere decir que toma en cuenta a cada persona para que nadie quede en desventaja.</li>
+            <li><strong>Un marco legal</strong> es el conjunto de leyes en el que te puedes apoyar.</li>
+            <li><strong>Por ejemplo,</strong> si alguien viola un contrato, el sistema jurídico ofrece un medio para resolver la disputa.</li>
+          </ul>
+          <p class="sj-todo"><span aria-hidden="true">👆</span> Dos personas tienen un conflicto. Mira qué le pasa a la balanza.</p>
+        </div>
+        <div class="sj-acts" id="sjBalActs">
+          <button type="button" class="sj-act" data-mode="sin"><span aria-hidden="true">🚫</span> Sin sistema jurídico</button>
+          <button type="button" class="sj-act" data-mode="con"><span aria-hidden="true">⚖️</span> Con sistema jurídico</button>
+        </div>
+        <div class="sj-stage"><svg viewBox="0 0 320 256" id="sjBal" aria-hidden="true"></svg></div>
+        <div class="sj-fb"><span class="sj-num" id="sjBalN"></span><p id="sjBalMsg" aria-live="polite"></p></div>
+      </div>
+    </section>
+
+    <!-- CIERRE -->
+    <section class="sj-slide sj-end" data-title="Cierre">
+      <span class="hb-overline">Para recordar</span>
+      <p class="sj-phrase">El sistema jurídico asegura que las leyes se apliquen de manera justa y equitativa.</p>
+      <div class="sj-recap">
+        <div class="sj-rings sj-rings--deco" id="sjEndRings" aria-hidden="true"></div>
+        <ul class="sj-levels">
+          <li style="--c:var(--sj-fed)"><strong>Federal</strong>Leyes para todo el país.</li>
+          <li style="--c:var(--sj-est)"><strong>Estatal</strong>Leyes dentro de cada estado.</li>
+          <li style="--c:var(--sj-mun)"><strong>Municipal</strong>Normas de cada municipio o localidad.</li>
+        </ul>
+      </div>
+      <button type="button" class="hb-btn hb-btn-ghost" id="sjReplay">↻ Repetir</button>
+    </section>
+
+  </main>
+
+  <!-- Controles inferiores -->
+  <div class="sj-controls">
+    <button type="button" class="hb-btn hb-btn-ghost" id="sjPrev" aria-label="Anterior">←<span class="sj-lbl"> Anterior</span></button>
+    <span class="sj-count" id="sjCount"></span>
+    <button type="button" class="hb-btn hb-btn-primary" id="sjNext" aria-label="Siguiente"><span class="sj-lbl">Siguiente </span>→</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+<script src="../../scripts/hybridge-logo.js"></script>
+</body>
+</html>
