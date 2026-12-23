@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Participación ciudadana · Hybridge</title>
+  <meta name="description" content="Descubre qué es la participación ciudadana, conoce sus formas y pon a prueba lo que sabes con un reto.">
+  <link rel="canonical" href="https://gabrielagutierrez-prog.github.io/hybridge-widgets/widgets/participacion-ciudadana/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hybridge">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Participación ciudadana y el papel del Estado">
+  <meta property="og:description" content="Descubre qué es la participación ciudadana, conoce sus formas y pon a prueba lo que sabes con un reto.">
+  <meta property="og:url" content="https://gabrielagutierrez-prog.github.io/hybridge-widgets/widgets/participacion-ciudadana/">
+
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="widget.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- Navegación: la genera script.js a partir de data-title -->
+  <nav class="pc-nav" id="pcNav" aria-label="Secciones"></nav>
+
+  <main class="pc-deck">
+
+    <!-- PORTADA -->
+    <section class="pc-slide pc-cover" data-title="Inicio">
+      <div class="pc-cover-grid">
+        <div class="pc-cover-content">
+          <hybridge-logo fill="#FFFFFF" width="120px"></hybridge-logo>
+          <span class="hb-overline">El Estado y la garantía de derechos</span>
+          <h1 class="pc-title pc-title--xl">Participación ciudadana y el papel del Estado</h1>
+          <p class="pc-lead">Un concepto clave en la relación con el Estado es la participación ciudadana.</p>
+          <button type="button" class="hb-btn hb-btn-primary" id="pcStart">Comenzar →</button>
+        </div>
+        <div class="pc-cards pc-cards--deco" aria-hidden="true">
+          <div class="pc-card" style="--c:var(--pc-voto);--d:.2s"><span>🗳️</span></div>
+          <div class="pc-card" style="--c:var(--pc-prot);--d:.35s"><span>📣</span></div>
+          <div class="pc-card" style="--c:var(--pc-cons);--d:.5s"><span>💬</span></div>
+          <div class="pc-card" style="--c:var(--pc-vol);--d:.65s"><span>🤝</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUÉ ES: cada voz enciende una ventana del gobierno -->
+    <section class="pc-slide" data-title="Qué es">
+      <div class="pc-split">
+        <div class="pc-head">
+          <span class="hb-overline">Punto de partida</span>
+          <h2 class="pc-title">¿Qué es?</h2>
+          <p class="pc-def">La participación ciudadana es la acción de las personas para influir en las decisiones del gobierno y del Estado en general.</p>
+        </div>
+        <div class="pc-text">
+          <ul class="pc-plain">
+            <li><strong>En pocas palabras:</strong> es hacer algo para que tu voz cuente en lo que nos afecta a todos.</li>
+            <li><strong>Influir</strong> no es mandar: es lograr que tu opinión se tome en cuenta.</li>
+          </ul>
+          <p class="pc-todo"><span aria-hidden="true">👆</span> El parque de esta colonia está descuidado. Toca a cada persona para que hable con el gobierno.</p>
+        </div>
+        <div class="pc-stage" id="pcVoz">
+          <svg viewBox="0 0 320 256" aria-hidden="true">
+            <g class="pc-wires" fill="none"><path d="M36 196C36 150 120 160 138 122"/><path d="M98 196C98 160 146 160 149 122"/><path d="M160 196V122"/><path d="M222 196C222 160 174 160 171 122"/><path d="M284 196C284 150 200 160 182 122"/></g>
+            <path d="M84 48L160 14l76 34z" fill="#E8EEF2"/><rect x="90" y="48" width="140" height="66" fill="#C9D4DC"/><rect x="82" y="112" width="156" height="10" rx="2" fill="#E8EEF2"/>
+            <g class="pc-wins"><rect x="98" y="62" width="16" height="36" rx="3"/><rect x="125" y="62" width="16" height="36" rx="3"/><rect x="152" y="62" width="16" height="36" rx="3"/><rect x="179" y="62" width="16" height="36" rx="3"/><rect x="206" y="62" width="16" height="36" rx="3"/></g>
+          </svg>
+        </div>
+        <div class="pc-fb"><span class="pc-num" id="pcVozN"></span><p id="pcVozMsg" aria-live="polite"></p></div>
+      </div>
+    </section>
+
+    <!-- CÓMO SE PARTICIPA -->
+    <section class="pc-slide" data-title="Cómo">
+      <div class="pc-split">
+        <div class="pc-head">
+          <span class="hb-overline">Hay más de una manera</span>
+          <h2 class="pc-title">¿Cómo se participa?</h2>
+          <p class="pc-def">Esto puede incluir votar en elecciones, participar en consultas públicas, o incluso formar parte de organizaciones que promuevan cambios sociales.</p>
+        </div>
+        <div class="pc-text">
+          <p class="pc-todo"><span aria-hidden="true">👆</span> Toca cada forma de participar para saber en qué consiste.</p>
+        </div>
+        <div class="pc-steps" id="pcComo"></div>
+        <div class="pc-fb"><span class="pc-num" id="pcComoN"></span><p id="pcComoMsg" aria-live="polite"></p></div>
+      </div>
+    </section>
+
+    <!-- VOTAR: un voto rompe el empate -->
+    <section class="pc-slide" data-title="Votar" style="--c:var(--pc-voto)">
+      <div class="pc-split pc-split--acts">
+        <div class="pc-head">
+          <span class="hb-overline">Ejemplos de participación ciudadana · 1 de 3</span>
+          <h2 class="pc-title">Votar en elecciones</h2>
+          <p class="pc-def">Es la forma más directa de participación ciudadana. A través del voto, eliges a las personas que representarán tus intereses en el gobierno.</p>
+        </div>
+        <div class="pc-text">
+          <ul class="pc-plain">
+            <li><strong>Representar</strong> es hablar y decidir en nombre de otras personas.</li>
+            <li><strong>En México</strong> puedes votar desde los 18 años con tu credencial para votar. Tu voto es libre y secreto.</li>
+          </ul>
+          <p class="pc-todo"><span aria-hidden="true">👆</span> Falta un voto: el tuyo. Elige una opción y mira qué cambia.</p>
+        </div>
+        <div class="pc-acts" id="pcVotoActs">
+          <button type="button" class="pc-act" data-mode="A">Votar por A</button>
+          <button type="button" class="pc-act" data-mode="B">Votar por B</button>
+          <button type="button" class="pc-act" data-mode="C">Votar por C</button>
+        </div>
+        <div class="pc-stage"><svg viewBox="0 0 320 256" id="pcVoto" aria-hidden="true"></svg></div>
+        <div class="pc-fb"><span class="pc-num" id="pcVotoN"></span><p id="pcVotoMsg" aria-live="polite"></p></div>
+      </div>
+    </section>
+
+    <!-- PROTESTAS: carteles -->
+    <section class="pc-slide" data-title="Protestas" style="--c:var(--pc-prot)">
+      <div class="pc-split">
+        <div class="pc-head">
+          <span class="hb-overline">Ejemplos de participación ciudadana · 2 de 3</span>
+          <h2 class="pc-title">Participación en protestas</h2>
+          <p class="pc-def">Las manifestaciones pacíficas son un modo de expresar desacuerdo con ciertas decisiones o políticas.</p>
+        </div>
+        <div class="pc-text">
+          <ul class="pc-plain">
+            <li><strong>En pocas palabras:</strong> es salir en grupo a decir «no estamos de acuerdo» y explicar por qué.</li>
+            <li><strong>Una política</strong> es, aquí, un plan del gobierno para atender un asunto, como el transporte o la salud.</li>
+          </ul>
+          <p class="pc-todo"><span aria-hidden="true">👆</span> Toca los carteles para levantarlos y leerlos.</p>
+        </div>
+        <div class="pc-stage" id="pcProt">
+          <svg viewBox="0 0 320 256" aria-hidden="true"><path d="M0 226h320v30H0z" fill="#23282D"/><g font-size="42" text-anchor="middle"><text x="40" y="236">👩🏽</text><text x="100" y="240">🧑🏾</text><text x="160" y="236">👵🏼</text><text x="220" y="240">👨🏽</text><text x="280" y="236">👧🏽</text></g></svg>
+        </div>
+        <div class="pc-fb"><span class="pc-num" id="pcProtN"></span><p id="pcProtMsg" aria-live="polite"></p></div>
+      </div>
+    </section>
+
+    <!-- VOLUNTARIADO: causas -->
+    <section class="pc-slide" data-title="Voluntariado" style="--c:var(--pc-vol)">
+      <div class="pc-split">
+        <div class="pc-head">
+          <span class="hb-overline">Ejemplos de participación ciudadana · 3 de 3</span>
+          <h2 class="pc-title pc-title--sm">Voluntariado en organizaciones no gubernamentales (ONGs)</h2>
+          <p class="pc-def">Ayudar en causas sociales es otra forma de participación.</p>
+        </div>
+        <div class="pc-text">
+          <ul class="pc-plain">
+            <li><strong>Voluntariado</strong> es dar tu tiempo y tu trabajo sin recibir un pago.</li>
+            <li><strong>Una ONG</strong> es un grupo organizado que no depende del gobierno y trabaja por una causa.</li>
+          </ul>
+          <p class="pc-todo"><span aria-hidden="true">👆</span> Toca cada causa para ver cómo se puede ayudar.</p>
+        </div>
+        <div class="pc-cards" id="pcVol"></div>
+        <div class="pc-fb"><span class="pc-num" id="pcVolN"></span><p id="pcVolMsg" aria-live="polite"></p></div>
+      </div>
+    </section>
+
+    <!-- RETO: se genera desde QUIZ -->
+    <section class="pc-slide" data-title="Reto">
+      <span class="hb-overline">Reto</span>
+      <h2 class="pc-title">Mejora la colonia</h2>
+      <div class="pc-town"><svg viewBox="0 0 640 130" preserveAspectRatio="xMidYMax slice" id="pcTown" role="img" aria-label="Colonia por mejorar"></svg></div>
+      <div class="pc-quiz" id="pcQuiz"></div>
+    </section>
+
+    <!-- CIERRE -->
+    <section class="pc-slide pc-end" data-title="Cierre">
+      <span class="hb-overline">Para recordar</span>
+      <p class="pc-phrase">La participación ciudadana es la acción de las personas para influir en las decisiones del gobierno y del Estado en general.</p>
+      <ul class="pc-levels">
+        <li style="--c:var(--pc-voto);--d:.4s"><span aria-hidden="true">🗳️</span><div><strong>Votar</strong>Eliges a quienes te representan.</div></li>
+        <li style="--c:var(--pc-prot);--d:.6s"><span aria-hidden="true">📣</span><div><strong>Protestar de forma pacífica</strong>Expresas tu desacuerdo.</div></li>
+        <li style="--c:var(--pc-vol);--d:.8s"><span aria-hidden="true">🤝</span><div><strong>Hacer voluntariado</strong>Ayudas en causas sociales.</div></li>
+      </ul>
+      <p class="pc-last">¿Y tú? ¿Qué te gustaría mejorar en tu escuela o en tu colonia?</p>
+    </section>
+
+  </main>
+
+  <!-- Controles inferiores -->
+  <div class="pc-controls">
+    <button type="button" class="hb-btn hb-btn-ghost" id="pcPrev" aria-label="Anterior">←<span class="pc-lbl"> Anterior</span></button>
+    <span class="pc-count" id="pcCount"></span>
+    <button type="button" class="hb-btn hb-btn-primary" id="pcNext" aria-label="Siguiente"><span class="pc-lbl">Siguiente </span>→</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+<script src="../../scripts/hybridge-logo.js"></script>
+</body>
+</html>
