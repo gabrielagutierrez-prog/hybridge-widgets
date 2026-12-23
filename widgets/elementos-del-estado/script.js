@@ -8,16 +8,12 @@
 
 const ELEMENTS = {
   pob: { em: '👥', c: 'var(--ee-pob)', h: 'Población',
-    def: 'es el conjunto de personas que viven en el territorio del Estado.',
     miss: 'Sin población no hay sociedad: nadie viviría en el territorio.' },
   ter: { em: '🗺️', c: 'var(--ee-ter)', h: 'Territorio',
-    def: 'es el espacio geográfico sobre el que el Estado tiene autoridad.',
     miss: 'Sin territorio no hay un espacio donde ejercer autoridad.' },
   gob: { em: '🏛️', c: 'var(--ee-gob)', h: 'Gobierno',
-    def: 'es el conjunto de instituciones que administran el Estado.',
     miss: 'Sin gobierno no hay instituciones que administren el Estado.' },
   sob: { em: '🛡️', c: 'var(--ee-sob)', h: 'Soberanía',
-    def: 'es la capacidad del Estado para ejercer autoridad suprema en su territorio.',
     miss: 'Sin soberanía, alguien más podría decidir lo que pasa en su territorio.' },
 };
 
@@ -60,19 +56,6 @@ const SOVEREIGNTY = {
   propia: '✓ La ley se aplica en todo el territorio, porque el Estado tiene la autoridad suprema: no hay otra por encima de ella.',
   ajena: '✗ La orden no entra: otro Estado no puede mandar aquí. Un país puede firmar acuerdos, pero porque él lo decide.',
 };
-
-const QUIZ = [
-  { q: 'Tú, tus amistades, tus docentes y toda la gente que vive en el país.', ok: 'pob',
-    why: 'Todas las personas que viven en el país forman su población.' },
-  { q: 'Las montañas, las costas y el cielo donde se aplican las leyes de un país.', ok: 'ter',
-    why: 'Es el espacio geográfico donde el Estado tiene autoridad.' },
-  { q: 'Otro país quiere imponerle una ley a México, pero México decide sus propias leyes.', ok: 'sob',
-    why: 'Nadie está por encima del Estado dentro de su territorio.' },
-  { q: 'El Congreso, la Presidencia y los tribunales organizan el trabajo público.', ok: 'gob',
-    why: 'Son instituciones que administran el Estado.' },
-  { q: 'Hay elecciones y llega una nueva Presidencia. ¿Qué elemento se renovó?', ok: 'gob',
-    why: 'Cambió el gobierno, pero el Estado continúa. ¡No son lo mismo!' },
-];
 
 /* -------------------------------------------------------------------------
    NAVEGACIÓN: construcción
@@ -203,57 +186,6 @@ function playSob(mode) {
 }
 const acts = [...document.querySelectorAll('[data-sob]')];
 acts.forEach((b) => b.addEventListener('click', () => { playSob(b.dataset.sob); reveal($('eeSobMsg').parentElement); }));
-
-/* -------------------------------------------------------------------------
-   RETO: una situación a la vez; cuenta el acierto al primer intento
-   ------------------------------------------------------------------------- */
-
-let qi = 0;
-let hits = 0;
-
-function renderQuiz() {
-  const box = $('eeQuiz');
-  if (qi >= QUIZ.length) {
-    box.innerHTML = `
-      <div class="ee-result">
-        <p class="ee-score" role="status">${hits} de ${QUIZ.length}</p>
-        <p>${hits === QUIZ.length ? '¡Excelente! Reconoces los cuatro elementos.' : 'aciertos al primer intento. Repasa las definiciones y vuelve a intentarlo si quieres.'}</p>
-        <p>Pasa a la siguiente pantalla para llevarte la idea principal.</p>
-        <button type="button" class="hb-btn hb-btn-ghost" id="eeAgain">↻ Repetir reto</button>
-      </div>`;
-    $('eeAgain').addEventListener('click', () => { qi = 0; hits = 0; renderQuiz(); });
-    return;
-  }
-  const q = QUIZ[qi];
-  let first = true;
-  box.innerHTML = `
-    <div class="ee-q"><span class="ee-num">Situación ${qi + 1} de ${QUIZ.length}</span><p>${q.q}</p></div>
-    <div class="ee-opts">${Object.entries(ELEMENTS).map(([k, e]) =>
-      `<button type="button" class="ee-opt" data-k="${k}" style="--c:${e.c}"><span aria-hidden="true">${e.em}</span>${e.h}</button>`).join('')}</div>
-    <p class="ee-why" aria-live="polite">Elige el elemento que se describe.</p>
-    <button type="button" class="hb-btn hb-btn-ghost ee-more" id="eeMore" hidden>${qi === QUIZ.length - 1 ? 'Ver resultado' : 'Otra situación'} →</button>`;
-  const opts = [...box.querySelectorAll('.ee-opt')];
-  const why = box.querySelector('.ee-why');
-  opts.forEach((b) => b.addEventListener('click', () => {
-    const e = ELEMENTS[b.dataset.k];
-    if (b.dataset.k === q.ok) {
-      hits += first;
-      opts.forEach((o) => { o.disabled = true; });
-      b.classList.add('is-ok');
-      why.innerHTML = `<strong class="ee-good">✓ ¡Correcto!</strong> ${q.why}`;
-      $('eeMore').hidden = false;
-      $('eeMore').focus({ preventScroll: true });
-      reveal($('eeMore'));
-    } else {
-      first = false;
-      b.disabled = true;
-      b.classList.add('is-bad');
-      why.innerHTML = `<strong class="ee-wrong">✗ Todavía no.</strong> ${e.h} ${e.def} Intenta con otro.`;
-    }
-  }));
-  $('eeMore').addEventListener('click', () => { qi++; renderQuiz(); });
-}
-renderQuiz();
 
 /* -------------------------------------------------------------------------
    UNIÓN: el Estado como edificio; se quita una pieza a la vez
