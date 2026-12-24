@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>De costumbre a norma · Hybridge</title>
+  <meta name="description" content="Desliza el tiempo y mira cómo una práctica se repite por generaciones hasta que una comunidad la respeta como norma.">
+  <link rel="canonical" href="https://gabrielagutierrez-prog.github.io/hybridge-widgets/widgets/de-costumbre-a-norma/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hybridge">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="De costumbre a norma">
+  <meta property="og:description" content="Desliza el tiempo y mira cómo una práctica se repite por generaciones hasta que una comunidad la respeta como norma.">
+  <meta property="og:url" content="https://gabrielagutierrez-prog.github.io/hybridge-widgets/widgets/de-costumbre-a-norma/">
+
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="widget.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <nav class="cn-nav" id="cnNav" aria-label="Secciones"></nav>
+
+  <main class="cn-deck">
+
+    <!-- PORTADA: el paisaje de la historia, al fondo -->
+    <section class="cn-slide cn-cover" data-title="Inicio">
+      <div class="cn-cover-art" id="cnCoverArt" aria-hidden="true"></div>
+      <div class="cn-cover-content">
+        <hybridge-logo fill="#FFFFFF" width="120px"></hybridge-logo>
+        <span class="hb-overline">Normatividad consuetudinaria</span>
+        <h1 class="cn-title cn-title--xl">De costumbre a norma</h1>
+        <p class="cn-lead">Hay normas que nadie escribió en una ley. Mueve el tiempo y mira cómo nace una.</p>
+        <button type="button" class="hb-btn hb-btn-primary" id="cnStart">Viajar en el tiempo →</button>
+      </div>
+    </section>
+
+    <!-- LÍNEA DEL TIEMPO: la escena cambia con el deslizador -->
+    <section class="cn-slide cn-time" data-title="El tiempo">
+      <div class="cn-scene" id="cnScene">
+        <span class="cn-tag">Historia ilustrativa</span>
+        <p class="cn-bubble" id="cnBubble" aria-live="polite" hidden></p>
+        <button type="button" class="cn-talk" id="cnTalk" aria-label="Escuchar qué dice esta persona"><span aria-hidden="true">💬</span></button>
+      </div>
+      <div class="cn-panel">
+        <div class="cn-story" id="cnStory" aria-live="polite">
+          <span class="hb-overline" id="cnGen"></span>
+          <h2 class="cn-title" id="cnStage"></h2>
+          <p id="cnText"></p>
+        </div>
+        <div class="cn-slider">
+          <button type="button" class="cn-play" id="cnPlay" aria-label="Dejar correr el tiempo"><span aria-hidden="true">▶</span></button>
+          <div class="cn-track">
+            <input type="range" id="cnRange" min="0" max="4" step="0.01" value="0" aria-label="Paso del tiempo, por generaciones">
+            <div class="cn-ticks" id="cnTicks"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RAÍCES: qué sostiene a la normatividad consuetudinaria -->
+    <section class="cn-slide cn-roots" data-title="Sus raíces">
+      <span class="hb-overline">Toca cada raíz</span>
+      <h2 class="cn-title">¿Qué sostiene a estas normas?</h2>
+      <p class="cn-def">La <strong>normatividad consuetudinaria</strong> se refiere a normas que se han establecido a través de la costumbre y tradición.</p>
+      <div class="cn-tree">
+        <svg viewBox="0 0 640 268" id="cnTreeSvg" aria-hidden="true"></svg>
+        <div class="cn-rootbtns" id="cnRootBtns"></div>
+      </div>
+      <div class="cn-roottext" id="cnRootText" aria-live="polite"></div>
+    </section>
+
+    <!-- COMPARACIÓN: cada fila se abre hacia los dos lados -->
+    <section class="cn-slide cn-compare" data-title="Compara">
+      <span class="hb-overline">Toca cada característica</span>
+      <h2 class="cn-title">¿En qué se distinguen?</h2>
+      <div class="cn-heads">
+        <div class="cn-head cn-a"><h3>Normas sociales</h3><p>Reglas implícitas que determinan cómo debemos comportarnos en diferentes situaciones.</p></div>
+        <div class="cn-head cn-b"><h3>Normatividad consuetudinaria</h3><p>Normas que se han establecido a través de la costumbre y tradición.</p></div>
+      </div>
+      <div class="cn-rows" id="cnRows"></div>
+      <p class="cn-close">Las normas, aunque implícitas, influyen profundamente en nuestras acciones y decisiones diarias.</p>
+    </section>
+
+  </main>
+
+  <div class="cn-controls">
+    <button type="button" class="hb-btn hb-btn-ghost" id="cnPrev" aria-label="Anterior">←<span class="cn-lbl"> Anterior</span></button>
+    <span class="cn-count" id="cnCount"></span>
+    <button type="button" class="hb-btn hb-btn-primary" id="cnNext" aria-label="Siguiente"><span class="cn-lbl">Siguiente </span>→</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+<script src="../../scripts/hybridge-logo.js"></script>
+</body>
+</html>
