@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>¿Qué es la ciudadanía? · Hybridge</title>
+  <meta name="description" content="Descubre qué es la ciudadanía, cómo ha cambiado y cuáles son sus cuatro dimensiones: política, civil, económica y cultural.">
+  <link rel="canonical" href="https://gabrielagutierrez-prog.github.io/hybridge-widgets/widgets/ciudadania-y-sus-dimensiones/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hybridge">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="¿Qué es la ciudadanía?">
+  <meta property="og:description" content="Descubre qué es la ciudadanía, cómo ha cambiado y cuáles son sus cuatro dimensiones: política, civil, económica y cultural.">
+  <meta property="og:url" content="https://gabrielagutierrez-prog.github.io/hybridge-widgets/widgets/ciudadania-y-sus-dimensiones/">
+
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="widget.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- Navegación: la genera script.js a partir de data-title -->
+  <nav class="ci-nav" id="ciNav" aria-label="Secciones"></nav>
+
+  <main class="ci-deck">
+
+    <!-- PORTADA -->
+    <section class="ci-slide ci-cover" data-title="Inicio">
+      <div class="ci-cover-grid">
+        <div class="ci-cover-content">
+          <hybridge-logo fill="#FFFFFF" width="120px"></hybridge-logo>
+          <span class="hb-overline">Ciudadanía, democracia y participación</span>
+          <h1 class="ci-title ci-title--xl">¿Qué es la ciudadanía?</h1>
+          <p class="ci-lead">La ciudadanía no es solo un estatus legal, sino una herramienta para participar activamente en la sociedad.</p>
+          <button type="button" class="hb-btn hb-btn-primary" id="ciStart">Comenzar →</button>
+        </div>
+        <div class="ci-cards ci-cards--deco" aria-hidden="true">
+          <div class="ci-card" style="--c:var(--ci-pol);--d:.2s"><span>🗳️</span></div>
+          <div class="ci-card" style="--c:var(--ci-civ);--d:.35s"><span>🕊️</span></div>
+          <div class="ci-card" style="--c:var(--ci-eco);--d:.5s"><span>💼</span></div>
+          <div class="ci-card" style="--c:var(--ci-cul);--d:.65s"><span>🎭</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUÉ ES: cada derecho tiene su deber -->
+    <section class="ci-slide" data-title="Qué es">
+      <div class="ci-split">
+        <div class="ci-head">
+          <span class="hb-overline">Punto de partida</span>
+          <h2 class="ci-title">Derechos y deberes</h2>
+          <p class="ci-def">La ciudadanía es el conjunto de derechos y deberes que tiene una persona en una sociedad. Estos derechos y deberes nos permiten participar en la vida política, social, económica y cultural de un país.</p>
+        </div>
+        <div class="ci-text">
+          <ul class="ci-plain">
+            <li><strong>Un derecho</strong> es algo que puedes hacer o recibir.</li>
+            <li><strong>Un deber</strong> es algo que te toca cumplir.</li>
+          </ul>
+          <p class="ci-todo"><span aria-hidden="true">👆</span> Toca cada derecho y descubre el deber que lo acompaña.</p>
+        </div>
+        <div class="ci-cards" id="ciPar"></div>
+        <div class="ci-fb"><span class="ci-num" id="ciParN"></span><p id="ciParMsg" aria-live="polite"></p></div>
+      </div>
+    </section>
+
+    <!-- EL CLUB: qué pasa si faltan derechos o deberes -->
+    <section class="ci-slide" data-title="El club">
+      <div class="ci-split ci-split--acts">
+        <div class="ci-head">
+          <span class="hb-overline">Una comparación</span>
+          <h2 class="ci-title">Como un club</h2>
+          <p class="ci-def">Imagina a la ciudadanía como un club al que todas y todos estamos invitados.</p>
+        </div>
+        <div class="ci-text">
+          <p>Pero, para que el club funcione correctamente, cada miembro tiene que cumplir con ciertas responsabilidades y disfrutar de determinados derechos. En este club, nos aseguramos de que todas las voces sean escuchadas y respetadas.</p>
+          <p class="ci-todo"><span aria-hidden="true">👆</span> Cambia las reglas del club y mira qué pasa.</p>
+        </div>
+        <div class="ci-stage"><svg viewBox="0 0 320 256" id="ciClub" aria-hidden="true"></svg></div>
+        <div class="ci-acts" id="ciClubActs"></div>
+        <div class="ci-fb"><span class="ci-num" id="ciClubN"></span><p id="ciClubMsg" aria-live="polite"></p></div>
+      </div>
+    </section>
+
+    <!-- HISTORIA: cada época incluye a más personas -->
+    <section class="ci-slide ci-dim" data-title="Historia">
+      <div class="ci-split ci-split--acts">
+        <div class="ci-head">
+          <span class="hb-overline">¿Siempre fue así?</span>
+          <h2 class="ci-title">Cada vez más personas</h2>
+          <p class="ci-def">El concepto ha evolucionado a lo largo del tiempo, pasando de ser un privilegio limitado a ciertos grupos, a un derecho universal que busca incluir a todas las personas.</p>
+        </div>
+        <div class="ci-text">
+          <ul class="ci-plain">
+            <li><strong>Un privilegio</strong> es una ventaja que solo tienen algunas personas.</li>
+            <li><strong>¿Y tú?</strong> En México, la ciudadanía legal empieza a los 18 años, pero ya tienes derechos y puedes participar.</li>
+          </ul>
+          <p class="ci-todo"><span aria-hidden="true">👆</span> Toca cada época.</p>
+        </div>
+        <div class="ci-stage ci-stage--low"><svg viewBox="0 0 320 208" id="ciHist" aria-hidden="true"></svg></div>
+        <div class="ci-acts ci-acts--row" id="ciHistActs"></div>
+        <div class="ci-fb"><span class="ci-num" id="ciHistN"></span><p id="ciHistMsg" aria-live="polite"></p></div>
+      </div>
+    </section>
+
+    <!-- LAS CUATRO DIMENSIONES -->
+    <section class="ci-slide" data-title="Dimensiones">
+      <div class="ci-split">
+        <div class="ci-head">
+          <span class="hb-overline">Una ciudadanía, cuatro partes</span>
+          <h2 class="ci-title">Dimensiones de la ciudadanía</h2>
+          <p class="ci-def">La ciudadanía se puede descomponer en cuatro dimensiones principales: política, civil, económica y cultural. Cada una de ellas se relaciona con diferentes aspectos de nuestra vida diaria.</p>
+        </div>
+        <div class="ci-text">
+          <ul class="ci-plain">
+            <li><strong>Una dimensión</strong> es, aquí, una de las partes que forman la ciudadanía.</li>
+          </ul>
+          <p class="ci-todo"><span aria-hidden="true">👆</span> Toca cada una para ver de qué trata. Luego las conocerás a fondo.</p>
+        </div>
+        <div class="ci-cards" id="ciDim"></div>
+        <div class="ci-fb"><span class="ci-num" id="ciDimN"></span><p id="ciDimMsg" aria-live="polite"></p></div>
+      </div>
+    </section>
+
+    <!-- POLÍTICA -->
+    <section class="ci-slide ci-dim" data-title="Política" style="--c:var(--ci-pol)">
+      <div class="ci-split">
+        <div class="ci-head">
+          <span class="hb-overline">Dimensión 1 de 4</span>
+          <h2 class="ci-title">Ciudadanía política</h2>
+          <p class="ci-def">La ciudadanía política se refiere al derecho a participar en la vida política y en el proceso de toma de decisiones. Esto incluye el derecho a votar, a ser elegible para cargos públicos y a expresar opiniones políticas.</p>
+        </div>
+        <div class="ci-text">
+          <p><strong>Ejemplo:</strong> Participar en las elecciones de tu comunidad o ser parte de un comité estudiantil en tu escuela. En este sentido, cada voto cuenta y es una forma de expresar tus ideas y deseos para el futuro de tu comunidad.</p>
+          <p class="ci-todo"><span aria-hidden="true">👆</span> Hoy se elige el comité estudiantil. Toca los tres puntos de la escuela.</p>
+        </div>
+        <div class="ci-stage" id="ciPol">
+          <svg viewBox="0 0 320 256" aria-hidden="true">
+            <path d="M0 196h320v60H0z" fill="#23382F"/><path d="M40 196V92h240v104z" fill="#274A66"/><path d="M28 92L160 34l132 58z" fill="#A9F8FB"/>
+            <path d="M160 34V8" stroke="#FFFFFF" stroke-width="4"/><path d="M162 8h30v16h-30z" fill="#E2F897"/>
+            <g fill="#0C1821"><path d="M62 112h34v30H62zM112 112h34v30h-34zM174 112h34v30h-34zM224 112h34v30h-34zM140 156h40v40h-40z"/></g>
+            <text x="160" y="80" font-size="20" font-weight="900" fill="#0D0D0D" text-anchor="middle">ESCUELA</text>
+          </svg>
+        </div>
+        <div class="ci-fb"><span class="ci-num" id="ciPolN"></span><p id="ciPolMsg" aria-live="polite"></p></div>
+      </div>
+    </section>
+
+    <!-- CIVIL: apagar un derecho -->
+    <section class="ci-slide ci-dim" data-title="Civil" style="--c:var(--ci-civ)">
+      <div class="ci-split">
+        <div class="ci-head">
+          <span class="hb-overline">Dimensión 2 de 4</span>
+          <h2 class="ci-title">Ciudadanía civil</h2>
+          <p class="ci-def">La ciudadanía civil está relacionada con los derechos individuales, como la libertad de expresión, la libertad de religión y el derecho a la privacidad. Estos derechos nos permiten vivir libremente y de acuerdo a nuestras creencias y valores.</p>
+        </div>
+        <div class="ci-text">
+          <p><strong>Ejemplo:</strong> La posibilidad de expresar tu opinión en redes sociales o protestar pacíficamente por una causa que te apasiona. También implica el respeto a las opiniones de otras personas, fomentando un diálogo constructivo.</p>
+          <p class="ci-todo"><span aria-hidden="true">👆</span> ¿Y si faltara un derecho? Apágalo para saberlo.</p>
+        </div>
+        <div class="ci-steps" id="ciCiv"></div>
+        <div class="ci-fb"><span class="ci-num" id="ciCivN"></span><p id="ciCivMsg" aria-live="polite"></p></div>
+      </div>
+    </section>
+
+    <!-- ECONÓMICA: revisar una oferta de trabajo -->
+    <section class="ci-slide ci-dim" data-title="Económica" style="--c:var(--ci-eco)">
+      <div class="ci-split">
+        <div class="ci-head">
+          <span class="hb-overline">Dimensión 3 de 4</span>
+          <h2 class="ci-title">Ciudadanía económica</h2>
+          <p class="ci-def">La ciudadanía económica se refiere a la capacidad de participar en la vida económica de la sociedad. Esto incluye el derecho a trabajar, a recibir un salario justo y a disfrutar de condiciones laborales dignas.</p>
+        </div>
+        <div class="ci-text">
+          <p><strong>Ejemplo:</strong> Tener un trabajo de medio tiempo mientras estudias o negociar tu salario para la quincena. Es importante conocer tus derechos laborales para asegurarte de que se cumplan.</p>
+          <p class="ci-todo"><span aria-hidden="true">👆</span> Te ofrecen un trabajo de medio tiempo. Toca cada condición para revisarla.</p>
+        </div>
+        <div class="ci-steps ci-steps--4" id="ciEco"></div>
+        <div class="ci-fb"><span class="ci-num" id="ciEcoN"></span><p id="ciEcoMsg" aria-live="polite"></p></div>
+      </div>
+    </section>
+
+    <!-- CULTURAL: feria -->
+    <section class="ci-slide ci-dim" data-title="Cultural" style="--c:var(--ci-cul)">
+      <div class="ci-split">
+        <div class="ci-head">
+          <span class="hb-overline">Dimensión 4 de 4</span>
+          <h2 class="ci-title">Ciudadanía cultural</h2>
+          <p class="ci-def">Finalmente, la ciudadanía cultural se relaciona con el derecho a participar en la vida cultural de la sociedad. Esto incluye el acceso a la educación, a las expresiones artísticas y a preservar la identidad cultural.</p>
+        </div>
+        <div class="ci-text">
+          <p><strong>Ejemplo:</strong> Participar en una feria cultural en tu comunidad o aprender sobre las tradiciones de diferentes culturas. La diversidad cultural enriquece nuestra sociedad y nos ayuda a entendernos mejor.</p>
+          <p class="ci-todo"><span aria-hidden="true">👆</span> Llegaste a una feria cultural. Visita los cuatro puestos.</p>
+        </div>
+        <div class="ci-cards" id="ciCul"></div>
+        <div class="ci-fb"><span class="ci-num" id="ciCulN"></span><p id="ciCulMsg" aria-live="polite"></p></div>
+      </div>
+    </section>
+
+    <!-- CIERRE -->
+    <section class="ci-slide ci-end" data-title="Cierre">
+      <span class="hb-overline">Para recordar</span>
+      <p class="ci-phrase">Las cuatro dimensiones de la ciudadanía están interconectadas y son esenciales para el desarrollo de una sociedad inclusiva y democrática.</p>
+      <p class="ci-last">Así se conectan en un festival escolar:</p>
+      <ul class="ci-levels">
+        <li style="--c:var(--ci-pol);--d:.3s"><span aria-hidden="true">🗳️</span><div><strong>Política</strong>Votan para decidir cómo será.</div></li>
+        <li style="--c:var(--ci-civ);--d:.5s"><span aria-hidden="true">🕊️</span><div><strong>Civil</strong>Cada quien se expresa con libertad.</div></li>
+        <li style="--c:var(--ci-eco);--d:.7s"><span aria-hidden="true">💼</span><div><strong>Económica</strong>Venden comida a un precio justo.</div></li>
+        <li style="--c:var(--ci-cul);--d:.9s"><span aria-hidden="true">🎭</span><div><strong>Cultural</strong>Comparten sus tradiciones.</div></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- Controles inferiores -->
+  <div class="ci-controls">
+    <button type="button" class="hb-btn hb-btn-ghost" id="ciPrev" aria-label="Anterior">←<span class="ci-lbl"> Anterior</span></button>
+    <span class="ci-count" id="ciCount"></span>
+    <button type="button" class="hb-btn hb-btn-primary" id="ciNext" aria-label="Siguiente"><span class="ci-lbl">Siguiente </span>→</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+<script src="../../scripts/hybridge-logo.js"></script>
+</body>
+</html>
