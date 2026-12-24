@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>El lente del prejuicio · Hybridge</title>
+  <meta name="description" content="Mueve el lente sobre una galería de retratos y descubre qué es el edadismo y cómo afecta a jóvenes y personas mayores.">
+  <link rel="canonical" href="https://gabrielagutierrez-prog.github.io/hybridge-widgets/widgets/el-lente-del-prejuicio/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hybridge">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="El lente del prejuicio">
+  <meta property="og:description" content="Mueve el lente sobre una galería de retratos y descubre qué es el edadismo y cómo afecta a jóvenes y personas mayores.">
+  <meta property="og:url" content="https://gabrielagutierrez-prog.github.io/hybridge-widgets/widgets/el-lente-del-prejuicio/">
+
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="widget.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <nav class="lp-nav" id="lpNav" aria-label="Secciones"></nav>
+
+  <main class="lp-deck">
+
+    <!-- PORTADA -->
+    <section class="lp-slide lp-cover" data-title="Inicio">
+      <div class="lp-cover-art" id="lpCoverArt" aria-hidden="true"></div>
+      <div class="lp-cover-content">
+        <hybridge-logo fill="#FFFFFF" width="120px"></hybridge-logo>
+        <span class="hb-overline">Edadismo</span>
+        <h1 class="lp-title lp-title--xl">El lente del prejuicio</h1>
+        <p class="lp-lead">¿Qué dejas de ver cuando solo miras la edad de una persona?</p>
+        <button type="button" class="hb-btn hb-btn-primary" id="lpStart">Entrar a la galería →</button>
+      </div>
+    </section>
+
+    <!-- GALERÍA: el lente se arrastra o se mueve con los botones -->
+    <section class="lp-slide lp-full" data-title="La galería">
+      <div class="lp-scene lp-scene--lente" id="lpGaleria"></div>
+      <div class="lp-panel">
+        <div class="lp-info" id="lpGaleriaInfo" aria-live="polite"></div>
+        <div class="lp-fila lp-fila--5" id="lpGaleriaBtns" role="group" aria-label="Mover el lente"></div>
+      </div>
+    </section>
+
+    <!-- EFECTOS -->
+    <section class="lp-slide lp-full" data-title="Cómo nos afecta">
+      <div class="lp-scene lp-scene--caso" id="lpCaso"></div>
+      <div class="lp-panel">
+        <div class="lp-fila lp-fila--2" id="lpCasoBtns" role="group" aria-label="Elige un caso">
+          <button type="button" class="lp-op" data-c="joven">Juventud</button>
+          <button type="button" class="lp-op" data-c="mayor">Personas mayores</button>
+        </div>
+        <div class="lp-info lp-info--caso" id="lpCasoInfo" aria-live="polite"></div>
+        <button type="button" class="lp-switch" id="lpSwitch" role="switch" aria-checked="true"><i aria-hidden="true"></i><span>Lente del prejuicio</span></button>
+      </div>
+    </section>
+
+    <!-- INTERCAMBIO: cada saber compartido pone una tabla del puente -->
+    <section class="lp-slide lp-full" data-title="El puente">
+      <div class="lp-scene" id="lpPuente"></div>
+      <div class="lp-panel">
+        <div class="lp-info" id="lpPuenteInfo" aria-live="polite"></div>
+        <div class="lp-fila lp-fila--4" id="lpPuenteBtns" role="group" aria-label="Saberes para compartir"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="lp-controls">
+    <button type="button" class="hb-btn hb-btn-ghost" id="lpPrev" aria-label="Anterior">←<span class="lp-lbl"> Anterior</span></button>
+    <span class="lp-count" id="lpCount"></span>
+    <button type="button" class="hb-btn hb-btn-primary" id="lpNext" aria-label="Siguiente"><span class="lp-lbl">Siguiente </span>→</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+<script src="../../scripts/hybridge-logo.js"></script>
+</body>
+</html>
