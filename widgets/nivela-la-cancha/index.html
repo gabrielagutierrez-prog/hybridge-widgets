@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Nivela la cancha · Hybridge</title>
+  <meta name="description" content="Juega en una cancha inclinada y descubre qué son las acciones afirmativas y por qué son temporales.">
+  <link rel="canonical" href="https://gabrielagutierrez-prog.github.io/hybridge-widgets/widgets/nivela-la-cancha/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hybridge">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Nivela la cancha">
+  <meta property="og:description" content="Juega en una cancha inclinada y descubre qué son las acciones afirmativas y por qué son temporales.">
+  <meta property="og:url" content="https://gabrielagutierrez-prog.github.io/hybridge-widgets/widgets/nivela-la-cancha/">
+
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="widget.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <nav class="nc-nav" id="ncNav" aria-label="Secciones"></nav>
+
+  <main class="nc-deck">
+
+    <!-- PORTADA -->
+    <section class="nc-slide nc-cover" data-title="Inicio">
+      <div class="nc-cover-art" id="ncCoverArt" aria-hidden="true"></div>
+      <div class="nc-cover-content">
+        <hybridge-logo fill="#FFFFFF" width="120px"></hybridge-logo>
+        <span class="hb-overline">Acciones afirmativas</span>
+        <h1 class="nc-title nc-title--xl">Nivela la cancha</h1>
+        <p class="nc-lead">Las reglas son iguales para los dos equipos. Entonces, ¿por qué uno siempre juega de subida?</p>
+        <button type="button" class="hb-btn hb-btn-primary" id="ncStart">Ver el partido →</button>
+      </div>
+    </section>
+
+    <!-- PARTIDO: cada medida es un apoyo que levanta la cancha -->
+    <section class="nc-slide nc-full" data-title="El partido">
+      <div class="nc-scene" id="ncGame"><p class="nc-aviso" id="ncAviso" aria-live="polite" hidden></p></div>
+      <div class="nc-panel">
+        <div class="nc-info" id="ncGameInfo" aria-live="polite"></div>
+        <div class="nc-fila nc-fila--4" id="ncGameBtns" role="group" aria-label="Medidas y partido"></div>
+      </div>
+    </section>
+
+    <!-- TIEMPO: por qué son temporales -->
+    <section class="nc-slide nc-full" data-title="El tiempo">
+      <div class="nc-scene" id="ncTime"></div>
+      <div class="nc-panel">
+        <div class="nc-info" id="ncTimeInfo" aria-live="polite"></div>
+        <div class="nc-fila" id="ncTimeBtns" role="group" aria-label="Controles del tiempo">
+          <button type="button" class="nc-op nc-op--fuerte" id="ncAvanza">Avanzar el tiempo</button>
+          <button type="button" class="nc-op" id="ncApoyos"></button>
+          <button type="button" class="nc-op" id="ncRepite">↻ Repetir</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CASOS REALES -->
+    <section class="nc-slide nc-full" data-title="Fuera de la cancha">
+      <div class="nc-scene nc-scene--caso" id="ncCase"></div>
+      <div class="nc-panel">
+        <div class="nc-fila nc-fila--2" id="ncCaseBtns" role="group" aria-label="Elige un caso">
+          <button type="button" class="nc-op" data-c="empresa">En el trabajo</button>
+          <button type="button" class="nc-op" data-c="boleta">En la política de México</button>
+        </div>
+        <div class="nc-info nc-info--caso" id="ncCaseInfo" aria-live="polite"></div>
+        <button type="button" class="nc-switch" id="ncSwitch" role="switch" aria-checked="false"><i aria-hidden="true"></i><span>Aplicar la acción afirmativa</span></button>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="nc-controls">
+    <button type="button" class="hb-btn hb-btn-ghost" id="ncPrev" aria-label="Anterior">←<span class="nc-lbl"> Anterior</span></button>
+    <span class="nc-count" id="ncCount"></span>
+    <button type="button" class="hb-btn hb-btn-primary" id="ncNext" aria-label="Siguiente"><span class="nc-lbl">Siguiente </span>→</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+<script src="../../scripts/hybridge-logo.js"></script>
+</body>
+</html>
