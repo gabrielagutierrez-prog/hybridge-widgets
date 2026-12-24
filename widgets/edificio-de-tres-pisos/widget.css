@@ -1,0 +1,176 @@
+/* =========================================================================
+   EL EDIFICIO DE TRES PISOS
+   Los colores siguen la infografía de la lección: municipal, estatal, federal
+   ========================================================================= */
+
+:root {
+  --ed-mun: #4FD6C2;
+  --ed-est: #FF9E78;
+  --ed-fed: #8DB6FF;
+  --ed-night: #131A38;
+  --ed-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[hidden] { display: none !important; }
+
+/* Alto fijo: navegación y controles siempre visibles en el Hub */
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; height: 100vh; padding: var(--space-3) 0; overflow: hidden; }
+body > .wrap { width: 100%; flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0 var(--space-4); }
+
+/* -------------------------------------------------------------------------
+   NAVEGACIÓN Y CONTROLES
+   ------------------------------------------------------------------------- */
+
+.ed-nav { flex: none; display: flex; gap: var(--space-2); margin-bottom: var(--space-3); overflow-x: auto; scrollbar-width: none; }
+.ed-dot { flex: none; padding: 5px 12px; border: 1px solid var(--color-border); border-radius: var(--radius-chip); background: transparent; color: var(--color-text-muted); font: var(--fw-bold) var(--fs-label) var(--font-sans); white-space: nowrap; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+.ed-dot:hover { color: var(--color-text); border-color: var(--color-border-strong); }
+.ed-dot.is-active { background: var(--hb-yellow); border-color: var(--hb-yellow); color: var(--hb-black); }
+
+.ed-controls { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-3); }
+.ed-controls .hb-btn { padding: var(--space-2) var(--space-6); }
+.ed-controls .hb-btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none; box-shadow: none; }
+.ed-count { font-family: var(--font-mono); font-size: var(--fs-caption); color: var(--color-text-muted); }
+
+/* -------------------------------------------------------------------------
+   PANTALLAS
+   ------------------------------------------------------------------------- */
+
+.ed-deck { position: relative; flex: 1; min-height: 0; overflow-x: clip; }
+.ed-slide { position: relative; display: none; flex-direction: column; height: 100%; padding: var(--space-6); border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.2) transparent; }
+.ed-slide > * { flex: none; }
+.ed-slide.is-active { display: flex; }
+.ed-slide.enter-next { animation: edNext 0.5s var(--ed-ease) both; }
+.ed-slide.enter-prev { animation: edPrevIn 0.5s var(--ed-ease) both; }
+@keyframes edNext { from { opacity: 0; transform: translateX(50px); } }
+@keyframes edPrevIn { from { opacity: 0; transform: translateX(-50px); } }
+@keyframes edRise { from { opacity: 0; transform: translateY(14px); } }
+
+.ed-slide .hb-overline { color: var(--hb-yellow); margin-bottom: var(--space-2); }
+.ed-title { font-size: 1.9rem; font-weight: var(--fw-black); line-height: var(--lh-tight); letter-spacing: var(--tracking-tight); text-wrap: balance; margin-bottom: var(--space-3); }
+.ed-title--xl { font-size: clamp(2.1rem, 9vw, 4.2rem); margin: 0; }
+.ed-lead { font-size: var(--fs-body-l); max-width: 400px; }
+
+/* Portada */
+.ed-cover { padding: 0; }
+.ed-slide > .ed-cover-art, .ed-cover-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ed-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(19, 26, 56, 0.96) 0%, rgba(19, 26, 56, 0.8) 40%, transparent 62%); }
+.ed-cover-content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); width: 100%; min-width: 0; padding: var(--space-8); }
+.ed-cover-content > * { animation: edRise 0.7s var(--ed-ease) both; }
+.ed-cover-content .hb-overline { margin: var(--space-3) 0 0; }
+
+/* -------------------------------------------------------------------------
+   ESCENA Y PANEL
+   ------------------------------------------------------------------------- */
+
+.ed-full { padding: 0; }
+.ed-slide > .ed-scene { position: relative; flex: 1 1 320px; min-height: 260px; overflow: hidden; background: var(--ed-night); }
+.ed-scene svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.ed-panel { padding: var(--space-3) var(--space-6) var(--space-4); background: #0D1229; }
+.ed-all { position: absolute; z-index: 2; top: 10px; right: 10px; padding: 6px 14px; border: 0; border-radius: var(--radius-chip); background: var(--hb-white); color: var(--hb-black); font: var(--fw-bold) 0.88rem var(--font-sans); cursor: pointer; }
+.ed-all:hover { background: var(--hb-yellow); }
+
+.ed-floors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.ed-floor { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 0; padding: 7px 8px; border: 2px solid var(--c); border-radius: var(--radius-md); background: transparent; color: var(--color-text); font: var(--fw-bold) 1rem/1.2 var(--font-sans); text-align: left; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+.ed-floor:hover { background: rgba(255, 255, 255, 0.1); }
+.ed-floor:focus-visible { border-radius: var(--radius-md); }
+.ed-floor[aria-pressed="true"] { background: var(--c); color: var(--hb-black); }
+.ed-floor small { display: block; font-size: 0.85rem; font-weight: var(--fw-medium); }
+.ed-floor b { display: grid; flex: none; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--c); color: var(--hb-black); font-size: 0.95rem; font-weight: var(--fw-black); }
+.ed-floor[aria-pressed="true"] b { background: var(--hb-black); color: var(--c); }
+
+.ed-info { min-height: 142px; padding: var(--space-3) 0; line-height: 1.5; }
+.ed-info > * { animation: edRise 0.45s var(--ed-ease) both; }
+.ed-info .ed-title { margin-bottom: 4px; font-size: 1.5rem; }
+.ed-info p + p { margin-top: 6px; }
+.ed-info--storm { min-height: 176px; }
+
+.ed-rooms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); min-height: 48px; }
+.ed-roombtn { padding: 10px 8px; border: 0; border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.12); color: var(--color-text); font: var(--fw-bold) 1rem/1.2 var(--font-sans); cursor: pointer; }
+.ed-roombtn:hover { background: rgba(255, 255, 255, 0.22); }
+.ed-roombtn:focus-visible { border-radius: var(--radius-md); }
+.ed-roombtn[aria-pressed="true"] { background: var(--hb-white); color: var(--hb-black); }
+
+/* -------------------------------------------------------------------------
+   OFICINAS: a oscuras hasta que se entra
+   ------------------------------------------------------------------------- */
+
+.ed-room { cursor: pointer; }
+.ed-room .dark { transition: opacity 0.5s ease; }
+.ed-room.is-on .dark { opacity: 0; }
+.ed-room .on { opacity: 0; }
+.ed-room.is-on .on { opacity: 1; animation: edPop 0.6s var(--d, 0.3s) var(--ed-ease) both; }
+.ed-room .on, .ed-room .hop, .ed-room .tilt { transform-box: fill-box; transform-origin: center; }
+@keyframes edPop { from { opacity: 0; transform: translateY(12px) scale(0.3); } }
+.ed-room .tilt { transform: rotate(16deg); }
+.ed-room.is-on .tilt { animation: edTilt 2.4s 0.2s ease-out both; }
+@keyframes edTilt { 0% { transform: rotate(16deg); } 30% { transform: rotate(-11deg); } 55% { transform: rotate(6deg); } 78% { transform: rotate(-2deg); } 100% { transform: rotate(0); } }
+.ed-room.is-on .hop { animation: edHop 0.9s ease-in-out infinite alternate; }
+@keyframes edHop { from { transform: translateY(0); } to { transform: translateY(-34px); } }
+.ed-room .ink { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ed-room.is-on .ink { stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s 0.3s ease-in-out; }
+.ed-room .lever { transition: transform 0.4s ease; }
+.ed-room.is-on .lever { transform: translateY(-13px); }
+.ed-p { transform-box: fill-box; transform-origin: 50% 100%; animation: edSway 3.4s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes edSway { 50% { transform: rotate(2.500deg) translateY(-1px); } }
+.ed-lift { transition: transform 1.1s cubic-bezier(0.65, 0, 0.35, 1); }
+.ed-street .glow, .ed-street .day { opacity: 0; transition: opacity 0.7s 0.4s ease; }
+.ed-street.is-lit .glow, .ed-street.is-lit .day { opacity: 1; }
+
+/* -------------------------------------------------------------------------
+   TORMENTA
+   ------------------------------------------------------------------------- */
+
+.ed-rain { animation: edRain 0.7s linear infinite; }
+@keyframes edRain { to { transform: translate(-16px, 60px); } }
+.st-calm, .st-clear, .st-water, .st-truck, .st-tent, .st-crew, .st-roof, .st-street, .st-lit { transition: opacity 0.8s ease, transform 1.3s var(--ed-ease); }
+.st-calm, .st-tent, .st-crew, .st-street, .st-lit { opacity: 0; }
+.st-truck { transform: translateX(-330px); }
+.s-fed .st-truck { transform: translateX(-70px); }
+.s-fed.s-mun .st-truck { transform: translateX(0); }
+.s-est .st-tent, .s-mun .st-crew { opacity: 1; }
+.s-mun .st-water { transform: translateY(46px); }
+.s-fed.s-est.s-mun .st-water { transform: translateY(96px); }
+.s-fed .st-lit.f, .s-est .st-lit.e, .s-mun .st-lit.m { opacity: 1; }
+.s-fed.s-est.s-mun .st-calm, .s-fed.s-est.s-mun .st-street { opacity: 1; }
+.s-fed.s-est.s-mun .st-clear, .s-fed.s-est.s-mun .st-roof { opacity: 0; }
+/* Escuela: comparte clases con la tormenta y agrega lo suyo */
+.es-lot, .es-books { transition: opacity 0.8s ease; }
+.es-books { opacity: 0; }
+.s-fed .es-books { opacity: 1; }
+.s-est .es-lot { opacity: 0; }
+.st-water path { animation: edWave 3s ease-in-out infinite alternate; }
+@keyframes edWave { to { transform: translateX(-28px); } }
+
+/* -------------------------------------------------------------------------
+   RESPONSIVO
+   ------------------------------------------------------------------------- */
+
+@media (max-width: 480px) {
+  body { padding: var(--space-2) 0; }
+  body > .wrap { padding: 0 var(--space-2); }
+  .ed-nav { gap: 6px; }
+  .ed-dot { padding: 3px 9px; font-size: 0.68rem; }
+  .ed-cover-content { padding: var(--space-4); }
+  .ed-title { font-size: 1.4rem; overflow-wrap: anywhere; }
+  .ed-title--xl { font-size: 2.2rem; }
+  .ed-lead { font-size: 1rem; }
+  .ed-lbl { display: none; }
+  .ed-controls .hb-btn { padding: var(--space-2) var(--space-4); }
+  .ed-panel { padding: var(--space-2) var(--space-3) var(--space-3); }
+  .ed-slide > .ed-scene { flex-basis: 200px; min-height: 190px; }
+  .ed-floors { gap: 5px; }
+  .ed-floor { flex-direction: column; gap: 3px; padding: 5px 2px; font-size: 0.82rem; text-align: center; }
+  .ed-floor b { width: 24px; height: 24px; font-size: 0.82rem; }
+  .ed-floor small { display: none; }
+  .ed-calls .ed-floor small { display: block; font-size: 0.82rem; }
+  .ed-info { min-height: 172px; padding: var(--space-2) 0; font-size: 0.93rem; line-height: 1.42; }
+  .ed-info .ed-title { font-size: 1.2rem; }
+  .ed-info--storm { min-height: 228px; }
+  .ed-rooms { grid-template-columns: 1fr; gap: 5px; min-height: 118px; align-content: end; }
+  .ed-roombtn { padding: 8px 6px; font-size: 0.9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; }
+}

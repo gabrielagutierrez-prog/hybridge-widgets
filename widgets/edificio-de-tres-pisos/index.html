@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>El edificio de tres pisos · Hybridge</title>
+  <meta name="description" content="Sube al elevador, entra a las oficinas y descubre qué hacen las instituciones municipales, estatales y federales.">
+  <link rel="canonical" href="https://gabrielagutierrez-prog.github.io/hybridge-widgets/widgets/edificio-de-tres-pisos/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hybridge">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="El edificio de tres pisos">
+  <meta property="og:description" content="Sube al elevador, entra a las oficinas y descubre qué hacen las instituciones municipales, estatales y federales.">
+  <meta property="og:url" content="https://gabrielagutierrez-prog.github.io/hybridge-widgets/widgets/edificio-de-tres-pisos/">
+
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="widget.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <nav class="ed-nav" id="edNav" aria-label="Secciones"></nav>
+
+  <main class="ed-deck">
+
+    <!-- PORTADA -->
+    <section class="ed-slide ed-cover" data-title="Inicio">
+      <div class="ed-cover-art" id="edCoverArt" aria-hidden="true"></div>
+      <div class="ed-cover-content">
+        <hybridge-logo fill="#FFFFFF" width="120px"></hybridge-logo>
+        <span class="hb-overline">Instituciones: ¿quién hace qué?</span>
+        <h1 class="ed-title ed-title--xl">El edificio de tres pisos</h1>
+        <p class="ed-lead">Es de noche y las oficinas están a oscuras. Entra y averigua qué pasa en cada una.</p>
+        <button type="button" class="hb-btn hb-btn-primary" id="edStart">Entrar →</button>
+      </div>
+    </section>
+
+    <!-- EDIFICIO: la cámara se acerca al piso y a la oficina -->
+    <section class="ed-slide ed-full" data-title="El edificio">
+      <div class="ed-scene" id="edScene"><button type="button" class="ed-all" id="edAll" hidden>Ver todo el edificio</button></div>
+      <div class="ed-panel">
+        <div class="ed-floors" id="edFloors" role="group" aria-label="Elevador"></div>
+        <div class="ed-info" id="edInfo" aria-live="polite"></div>
+        <div class="ed-rooms" id="edRooms" role="group" aria-label="Oficinas"></div>
+      </div>
+    </section>
+
+    <!-- ESCUELA: primer ejemplo de los tres niveles juntos -->
+    <section class="ed-slide ed-full" data-title="La escuela">
+      <div class="ed-scene" id="edSchool"></div>
+      <div class="ed-panel">
+        <div class="ed-info ed-info--storm" id="edSchoolInfo" aria-live="polite"></div>
+        <div class="ed-floors ed-calls" id="edSchoolCalls" role="group" aria-label="Niveles de gobierno"></div>
+      </div>
+    </section>
+
+    <!-- TORMENTA: los tres niveles trabajan juntos -->
+    <section class="ed-slide ed-full" data-title="La tormenta">
+      <div class="ed-scene" id="edStorm"></div>
+      <div class="ed-panel">
+        <div class="ed-info ed-info--storm" id="edStormInfo" aria-live="polite"></div>
+        <div class="ed-floors ed-calls" id="edStormCalls" role="group" aria-label="Niveles de gobierno"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="ed-controls">
+    <button type="button" class="hb-btn hb-btn-ghost" id="edPrev" aria-label="Anterior">←<span class="ed-lbl"> Anterior</span></button>
+    <span class="ed-count" id="edCount"></span>
+    <button type="button" class="hb-btn hb-btn-primary" id="edNext" aria-label="Siguiente"><span class="ed-lbl">Siguiente </span>→</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+<script src="../../scripts/hybridge-logo.js"></script>
+</body>
+</html>
