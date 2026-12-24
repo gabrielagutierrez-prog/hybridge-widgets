@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Democracia participativa y representativa · Hybridge</title>
+  <meta name="description" content="Compara la democracia participativa y la representativa, conoce los espacios para ejercer tu ciudadanía y resuelve un reto.">
+  <link rel="canonical" href="https://gabrielagutierrez-prog.github.io/hybridge-widgets/widgets/democracia-participativa-y-representativa/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hybridge">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Democracia: participativa vs. representativa">
+  <meta property="og:description" content="Compara la democracia participativa y la representativa, conoce los espacios para ejercer tu ciudadanía y resuelve un reto.">
+  <meta property="og:url" content="https://gabrielagutierrez-prog.github.io/hybridge-widgets/widgets/democracia-participativa-y-representativa/">
+
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="widget.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- Navegación: la genera script.js a partir de data-title -->
+  <nav class="dm-nav" id="dmNav" aria-label="Secciones"></nav>
+
+  <main class="dm-deck">
+
+    <!-- PORTADA -->
+    <section class="dm-slide dm-cover" data-title="Inicio">
+      <div class="dm-cover-grid">
+        <div class="dm-cover-content">
+          <hybridge-logo fill="#FFFFFF" width="120px"></hybridge-logo>
+          <span class="hb-overline">Ciudadanía, democracia y participación</span>
+          <h1 class="dm-title dm-title--xl">Democracia: participativa vs. representativa</h1>
+          <p class="dm-lead">¿Quién toma las decisiones: todas las personas o quienes las representan?</p>
+          <button type="button" class="hb-btn hb-btn-primary" id="dmStart">Comenzar →</button>
+        </div>
+        <div class="dm-cards dm-cards--deco" aria-hidden="true">
+          <div class="dm-card" style="--c:var(--dm-par);--d:.2s"><span>🙋🏽</span></div>
+          <div class="dm-card" style="--c:var(--dm-rep);--d:.35s"><span>🗳️</span></div>
+          <div class="dm-card" style="--c:var(--dm-rep);--d:.5s"><span>🏛️</span></div>
+          <div class="dm-card" style="--c:var(--dm-par);--d:.65s"><span>💬</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUÉ ES -->
+    <section class="dm-slide" data-title="Qué es">
+      <div class="dm-split dm-split--acts">
+        <div class="dm-head">
+          <span class="hb-overline">Punto de partida</span>
+          <h2 class="dm-title">¿Qué es la democracia?</h2>
+          <p class="dm-def">La democracia es un sistema de gobierno en el que las decisiones se toman con la participación del pueblo. Existen dos formas principales de democracia: participativa y representativa.</p>
+        </div>
+        <div class="dm-text">
+          <ul class="dm-plain">
+            <li><strong>Un sistema de gobierno</strong> es la forma en que se organiza el poder.</li>
+            <li><strong>El pueblo</strong> son todas las personas que forman un país.</li>
+          </ul>
+          <p class="dm-todo"><span aria-hidden="true">👆</span> Cambia quién decide y mira la diferencia.</p>
+        </div>
+        <div class="dm-stage"><svg viewBox="0 0 320 256" id="dmQue" aria-hidden="true"></svg></div>
+        <div class="dm-acts" id="dmQueActs"></div>
+        <div class="dm-fb"><span class="dm-num" id="dmQueN"></span><p id="dmQueMsg" aria-live="polite"></p></div>
+      </div>
+    </section>
+
+    <!-- PARTICIPATIVA: asamblea del barrio -->
+    <section class="dm-slide dm-dim" data-title="Participativa" style="--c:var(--dm-par)">
+      <div class="dm-split dm-split--acts">
+        <div class="dm-head">
+          <span class="hb-overline">Forma 1 de 2</span>
+          <h2 class="dm-title">Democracia participativa</h2>
+          <p class="dm-def">En la democracia participativa, las personas participan directamente en la toma de decisiones. Esto significa que tienen un papel activo en los procesos políticos y las decisiones se toman de manera colectiva.</p>
+        </div>
+        <div class="dm-text">
+          <p><strong>Ejemplo:</strong> Asistir a reuniones comunitarias donde se discuten y deciden las mejoras para el barrio. Aquí, cada persona puede proponer ideas y votar por las mejores soluciones, lo que fomenta un sentido de pertenencia y responsabilidad.</p>
+          <p class="dm-todo"><span aria-hidden="true">👆</span> Estás en la reunión y falta tu voto. ¿Qué mejoramos?</p>
+        </div>
+        <div class="dm-stage dm-stage--low"><svg viewBox="0 0 320 208" id="dmPar" aria-hidden="true"></svg></div>
+        <div class="dm-acts dm-acts--row" id="dmParActs"></div>
+        <div class="dm-fb"><span class="dm-num" id="dmParN"></span><p id="dmParMsg" aria-live="polite"></p></div>
+      </div>
+    </section>
+
+    <!-- REPRESENTATIVA: elegir a quien decide -->
+    <section class="dm-slide dm-dim" data-title="Representativa" style="--c:var(--dm-rep)">
+      <div class="dm-split dm-split--acts">
+        <div class="dm-head">
+          <span class="hb-overline">Forma 2 de 2</span>
+          <h2 class="dm-title">Democracia representativa</h2>
+          <p class="dm-def">La democracia representativa, por otra parte, se basa en elegir representantes que toman decisiones en nombre del pueblo. Estos representantes son elegidos a través de procesos electorales.</p>
+        </div>
+        <div class="dm-text">
+          <p><strong>Ejemplo:</strong> Elegir a una diputada o diputado que represente los intereses de tu comunidad en el congreso. Es crucial evaluar las propuestas de quienes se postulan para asegurarse de que sus intereses coincidan con los tuyos.</p>
+          <p class="dm-todo"><span aria-hidden="true">👆</span> Ahora eliges a quien decidirá. Revisa las tres propuestas.</p>
+        </div>
+        <div class="dm-stage dm-stage--low"><svg viewBox="0 0 320 208" id="dmRep" aria-hidden="true"></svg></div>
+        <div class="dm-acts dm-acts--row" id="dmRepActs"></div>
+        <div class="dm-fb"><span class="dm-num" id="dmRepN"></span><p id="dmRepMsg" aria-live="polite"></p></div>
+      </div>
+    </section>
+
+    <!-- COMPARAR -->
+    <section class="dm-slide" data-title="Comparar">
+      <div class="dm-head">
+        <span class="hb-overline">Lado a lado</span>
+        <h2 class="dm-title">¿En qué se parecen y en qué no?</h2>
+        <p class="dm-def">Ambas formas de democracia son importantes y se complementan para asegurar que todas las voces sean escuchadas.</p>
+      </div>
+      <p class="dm-todo dm-cmp-todo"><span aria-hidden="true">👆</span> Toca cada pregunta para ver las dos respuestas. <span class="dm-num" id="dmCmpN"></span></p>
+      <div class="dm-cmp" id="dmCmp"></div>
+    </section>
+
+    <!-- ESPACIOS -->
+    <section class="dm-slide" data-title="Espacios">
+      <div class="dm-split">
+        <div class="dm-head">
+          <span class="hb-overline">¿Dónde puedo participar?</span>
+          <h2 class="dm-title dm-title--sm">Espacios para ejercer la ciudadanía</h2>
+          <p class="dm-def">Ejerciendo nuestra ciudadanía, podemos influir en diferentes espacios de la sociedad. Algunos de estos espacios incluyen:</p>
+        </div>
+        <div class="dm-text">
+          <p class="dm-todo"><span aria-hidden="true">👆</span> Visita los cuatro espacios.</p>
+        </div>
+        <div class="dm-cards" id="dmEsp"></div>
+        <div class="dm-fb dm-fb--tall"><span class="dm-num" id="dmEspN"></span><p id="dmEspMsg" aria-live="polite"></p></div>
+      </div>
+    </section>
+
+    <!-- RETO: se genera desde QUIZ -->
+    <section class="dm-slide" data-title="Reto">
+      <span class="hb-overline">Reto</span>
+      <h2 class="dm-title">Llena la plaza de voces</h2>
+      <div class="dm-town"><svg viewBox="0 0 640 130" preserveAspectRatio="xMidYMax slice" id="dmTown" role="img" aria-label="Plaza vacía"></svg></div>
+      <div class="dm-quiz" id="dmQuiz"></div>
+    </section>
+
+    <!-- CIERRE -->
+    <section class="dm-slide dm-end" data-title="Cierre">
+      <span class="hb-overline">Para recordar</span>
+      <p class="dm-phrase">Recuerda que el ejercicio de la ciudadanía es un derecho y una responsabilidad. Participar activamente en tu comunidad te da la oportunidad de generar cambios positivos.</p>
+      <ul class="dm-levels">
+        <li style="--c:var(--dm-par);--d:.4s"><span aria-hidden="true">🙋🏽</span><div><strong>Participativa</strong>Tú decides directamente, junto con las demás personas.</div></li>
+        <li style="--c:var(--dm-rep);--d:.6s"><span aria-hidden="true">🏛️</span><div><strong>Representativa</strong>Eliges a quien decidirá en tu nombre.</div></li>
+      </ul>
+      <p class="dm-last">¿En qué espacio te gustaría participar primero: la escuela, la comunidad, el mundo digital o el trabajo?</p>
+    </section>
+
+  </main>
+
+  <!-- Controles inferiores -->
+  <div class="dm-controls">
+    <button type="button" class="hb-btn hb-btn-ghost" id="dmPrev" aria-label="Anterior">←<span class="dm-lbl"> Anterior</span></button>
+    <span class="dm-count" id="dmCount"></span>
+    <button type="button" class="hb-btn hb-btn-primary" id="dmNext" aria-label="Siguiente"><span class="dm-lbl">Siguiente </span>→</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+<script src="../../scripts/hybridge-logo.js"></script>
+</body>
+</html>
