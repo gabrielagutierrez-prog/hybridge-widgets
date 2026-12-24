@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Funda tu isla · Hybridge</title>
+  <meta name="description" content="Llegas a una isla con 20 personas y sin reglas. Decide a qué renuncias, qué recibes a cambio y descubre qué es el contrato social.">
+  <link rel="canonical" href="https://gabrielagutierrez-prog.github.io/hybridge-widgets/widgets/funda-tu-isla/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hybridge">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Funda tu isla">
+  <meta property="og:description" content="Llegas a una isla con 20 personas y sin reglas. Decide a qué renuncias, qué recibes a cambio y descubre qué es el contrato social.">
+  <meta property="og:url" content="https://gabrielagutierrez-prog.github.io/hybridge-widgets/widgets/funda-tu-isla/">
+
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="widget.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <nav class="fi-nav" id="fiNav" aria-label="Secciones"></nav>
+
+  <main class="fi-deck">
+
+    <!-- PORTADA -->
+    <section class="fi-slide fi-cover" data-title="Inicio">
+      <div class="fi-cover-art" id="fiCoverArt" aria-hidden="true"></div>
+      <div class="fi-cover-content">
+        <hybridge-logo fill="#FFFFFF" width="120px"></hybridge-logo>
+        <span class="hb-overline">Contrato social</span>
+        <h1 class="fi-title fi-title--xl">Funda tu isla</h1>
+        <p class="fi-lead">Acabas de llegar con otras 19 personas. No hay gobierno ni reglas. ¿Qué estás dispuesto a ceder para vivir en paz?</p>
+        <button type="button" class="hb-btn hb-btn-primary" id="fiStart">Desembarcar →</button>
+      </div>
+    </section>
+
+    <!-- DECISIONES: la isla cambia con cada una -->
+    <section class="fi-slide fi-play" data-title="La isla">
+      <div class="fi-scene" id="fiScene"></div>
+      <div class="fi-panel">
+        <div class="fi-topics" id="fiTopics" role="group" aria-label="Asuntos de la isla"></div>
+        <div class="fi-issue" id="fiIssue" aria-live="polite">
+          <h2 class="fi-title" id="fiIssueH"></h2>
+          <p id="fiIssueT"></p>
+        </div>
+        <div class="fi-choices" id="fiChoices"></div>
+        <button type="button" class="hb-btn hb-btn-ghost fi-more" id="fiMore">Siguiente asunto →</button>
+      </div>
+    </section>
+
+    <!-- CONTRATO: se arma con lo que decidió el alumno -->
+    <section class="fi-slide fi-deal" data-title="Tu contrato">
+      <div class="fi-paper">
+        <h2 class="fi-title">El contrato de tu isla</h2>
+        <div class="fi-clauses" id="fiClauses"></div>
+        <div class="fi-sign">
+          <svg viewBox="0 0 220 64" aria-hidden="true"><path id="fiInk" pathLength="1" d="M10 42 C22 10 34 8 32 34 C30 56 20 54 28 38 C38 20 48 28 48 40 C50 50 60 34 66 30 C70 44 78 46 84 30 C90 20 98 26 92 40 C88 52 104 44 112 28 C120 14 126 20 118 38 C114 52 132 42 142 30 C148 40 158 44 170 30 C180 22 190 34 208 24"/><path d="M8 57 H212" class="fi-line"/></svg>
+          <button type="button" class="hb-btn fi-signbtn" id="fiSign">Firmar</button>
+        </div>
+      </div>
+      <div class="fi-def" id="fiDef" aria-live="polite"></div>
+    </section>
+
+    <!-- LA REUNIÓN: quién quedó fuera -->
+    <section class="fi-slide fi-meet" data-title="¿Quién falta?">
+      <div class="fi-ring" id="fiRing"></div>
+      <div class="fi-panel">
+        <div class="fi-meettext" id="fiMeetText" aria-live="polite"></div>
+        <div class="fi-invites" id="fiInvites"></div>
+      </div>
+    </section>
+
+    <!-- EJEMPLOS DE LA LECCIÓN -->
+    <section class="fi-slide" data-title="En acción">
+      <span class="hb-overline">De tu isla a la vida real</span>
+      <h2 class="fi-title">Este acuerdo ya lo vives</h2>
+      <div class="fi-tabs" id="fiTabs" role="group" aria-label="Ejemplos"></div>
+      <div class="fi-swap" id="fiSwap" aria-live="polite"></div>
+      <p class="fi-close">El contrato social es un acuerdo vital para el funcionamiento de nuestras sociedades modernas.</p>
+    </section>
+
+  </main>
+
+  <div class="fi-controls">
+    <button type="button" class="hb-btn hb-btn-ghost" id="fiPrev" aria-label="Anterior">←<span class="fi-lbl"> Anterior</span></button>
+    <span class="fi-count" id="fiCount"></span>
+    <button type="button" class="hb-btn hb-btn-primary" id="fiNext" aria-label="Siguiente"><span class="fi-lbl">Siguiente </span>→</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+<script src="../../scripts/hybridge-logo.js"></script>
+</body>
+</html>

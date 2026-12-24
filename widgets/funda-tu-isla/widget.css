@@ -1,0 +1,235 @@
+/* =========================================================================
+   FUNDA TU ISLA
+   ========================================================================= */
+
+:root {
+  --fi-aqua:  #7CE7E1;   /* lo que se recibe */
+  --fi-coral: #FF9B7D;   /* lo que se cede */
+  --fi-deep:  #08303D;
+  --fi-paper: #FFF4D8;
+  --fi-ink:   #23313A;
+  --fi-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[hidden] { display: none !important; }
+
+/* Alto fijo: navegación y controles siempre visibles en el Hub */
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; height: 100vh; padding: var(--space-3) 0; overflow: hidden; }
+body > .wrap { width: 100%; flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0 var(--space-4); }
+
+/* -------------------------------------------------------------------------
+   NAVEGACIÓN Y CONTROLES
+   ------------------------------------------------------------------------- */
+
+.fi-nav { flex: none; display: flex; gap: var(--space-2); margin-bottom: var(--space-3); overflow-x: auto; scrollbar-width: none; }
+.fi-dot { flex: none; padding: 5px 12px; border: 1px solid var(--color-border); border-radius: var(--radius-chip); background: transparent; color: var(--color-text-muted); font: var(--fw-bold) var(--fs-label) var(--font-sans); white-space: nowrap; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+.fi-dot:hover { color: var(--color-text); border-color: var(--color-border-strong); }
+.fi-dot.is-active { background: var(--fi-aqua); border-color: var(--fi-aqua); color: var(--hb-black); }
+
+.fi-controls { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-3); }
+.fi-controls .hb-btn { padding: var(--space-2) var(--space-6); }
+.fi-controls .hb-btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none; box-shadow: none; }
+.fi-count { font-family: var(--font-mono); font-size: var(--fs-caption); color: var(--color-text-muted); }
+
+/* -------------------------------------------------------------------------
+   PANTALLAS
+   ------------------------------------------------------------------------- */
+
+.fi-deck { position: relative; flex: 1; min-height: 0; overflow-x: clip; }
+.fi-slide { position: relative; display: none; flex-direction: column; height: 100%; padding: var(--space-6); border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.2) transparent; }
+.fi-slide > * { flex: none; }
+.fi-slide.is-active { display: flex; }
+.fi-slide.enter-next { animation: fiNext 0.5s var(--fi-ease) both; }
+.fi-slide.enter-prev { animation: fiPrevIn 0.5s var(--fi-ease) both; }
+@keyframes fiNext { from { opacity: 0; transform: translateX(50px); } }
+@keyframes fiPrevIn { from { opacity: 0; transform: translateX(-50px); } }
+@keyframes fiRise { from { opacity: 0; transform: translateY(14px); } }
+
+.fi-slide .hb-overline { color: var(--fi-aqua); margin-bottom: var(--space-2); }
+.fi-title { font-size: 1.9rem; font-weight: var(--fw-black); line-height: var(--lh-tight); letter-spacing: var(--tracking-tight); text-wrap: balance; margin-bottom: var(--space-3); }
+.fi-title--xl { font-size: clamp(2.1rem, 9vw, 4.2rem); margin: 0; }
+.fi-lead { font-size: var(--fs-body-l); max-width: 400px; }
+
+/* Portada */
+.fi-cover { padding: 0; }
+.fi-slide > .fi-cover-art, .fi-cover-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fi-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 48, 61, 0.9) 0%, rgba(8, 48, 61, 0.62) 50%, transparent 70%); }
+.fi-cover-content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); width: 100%; min-width: 0; padding: var(--space-8); }
+.fi-cover-content > * { animation: fiRise 0.7s var(--fi-ease) both; }
+.fi-cover-content .hb-overline { margin: var(--space-3) 0 0; }
+
+/* -------------------------------------------------------------------------
+   LA ISLA
+   ------------------------------------------------------------------------- */
+
+.fi-play, .fi-meet { padding: 0; }
+.fi-slide > .fi-scene { position: relative; flex: 1 1 290px; min-height: 250px; overflow: hidden; }
+.fi-scene svg, .fi-ring svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.fi-panel { padding: var(--space-3) var(--space-6) var(--space-4); background: var(--fi-deep); }
+
+.fi-topics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); margin-bottom: var(--space-3); }
+.fi-topic { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 4px; border: 2px solid transparent; border-radius: var(--radius-chip); background: rgba(255, 255, 255, 0.1); color: var(--color-text); font: var(--fw-bold) 0.95rem var(--font-sans); cursor: pointer; }
+.fi-topic:hover { background: rgba(255, 255, 255, 0.18); }
+.fi-topic[aria-current="true"] { border-color: var(--hb-white); }
+.fi-topic b { display: none; font-size: 0.9rem; }
+.fi-topic.is-yes b, .fi-topic.is-no b { display: inline; }
+.fi-topic.is-yes b { color: var(--fi-aqua); }
+.fi-topic.is-no b { color: var(--fi-coral); }
+
+.fi-issue { min-height: 92px; }
+.fi-issue.is-new > * { animation: fiRise 0.4s var(--fi-ease) both; }
+.fi-issue .fi-title { margin-bottom: 4px; font-size: 1.5rem; }
+.fi-issue p { line-height: 1.45; }
+
+.fi-choices { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: var(--space-3); }
+.fi-choice { min-width: 0; padding: 10px 14px; border: 2px solid rgba(255, 255, 255, 0.3); border-radius: var(--radius-card); background: transparent; color: var(--color-text); font: 1rem/1.35 var(--font-sans); text-align: left; cursor: pointer; transition: background-color 0.2s ease, border-color 0.2s ease; }
+.fi-choice:hover { border-color: var(--hb-white); background: rgba(255, 255, 255, 0.07); }
+.fi-choice:focus-visible { border-radius: var(--radius-card); }
+.fi-choice strong { display: block; margin-bottom: 4px; font-size: 1.05rem; }
+.fi-choice span { display: block; }
+.fi-choice em { font-style: normal; font-weight: var(--fw-bold); }
+.fi-give { color: var(--fi-coral); }
+.fi-get { color: var(--fi-aqua); }
+.fi-choice[aria-pressed="true"] { border-color: var(--hb-yellow); background: rgba(226, 248, 151, 0.14); }
+.fi-more { width: 100%; margin-top: var(--space-3); padding: 7px var(--space-4); }
+.fi-more:disabled { visibility: hidden; }
+
+/* Movimiento de la escena */
+.fi-pop { transform-box: fill-box; transform-origin: 50% 100%; animation: fiPop 0.6s var(--fi-ease) both; }
+@keyframes fiPop { from { transform: scale(0); } }
+.fi-p { transform-box: fill-box; transform-origin: 50% 100%; animation: fiSway 3.4s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes fiSway { 50% { transform: rotate(2.5deg) translateY(-1px); } }
+.fi-boat { animation: fiBob 3s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes fiBob { 50% { transform: translateY(4px) rotate(1deg); } }
+.fi-go { animation: fiGo 4.5s ease-in-out infinite alternate; }
+.fi-go.back { animation-name: fiBack; }
+@keyframes fiGo { from { transform: translateX(-46px); } to { transform: translateX(46px); } }
+@keyframes fiBack { from { transform: translateX(46px); } to { transform: translateX(-46px); } }
+.fi-shake { transform-box: fill-box; transform-origin: center; animation: fiShake 0.7s ease-in-out infinite; }
+@keyframes fiShake { 25% { transform: translateX(-2px) rotate(-3deg); } 75% { transform: translateX(2px) rotate(3deg); } }
+.fi-wave { animation: fiWave 5s ease-in-out infinite alternate; }
+@keyframes fiWave { to { transform: translateX(26px); } }
+.fi-storm { transition: opacity 0.7s ease; }
+.fi-beam { transform-box: fill-box; transform-origin: 100% 50%; animation: fiBeam 4s ease-in-out infinite alternate; }
+@keyframes fiBeam { from { transform: rotate(-9deg); } to { transform: rotate(12deg); } }
+
+/* -------------------------------------------------------------------------
+   CONTRATO
+   ------------------------------------------------------------------------- */
+
+.fi-deal { background: linear-gradient(180deg, #0E5E75, var(--fi-deep)); }
+.fi-paper { padding: var(--space-4) var(--space-6); border-radius: 6px; background: var(--fi-paper); color: var(--fi-ink); box-shadow: var(--shadow-lift); }
+.fi-paper .fi-title { margin-bottom: var(--space-2); font-size: 1.6rem; }
+.fi-clause { display: grid; grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1fr); gap: 2px var(--space-3); align-items: center; min-height: 58px; padding: 6px 0; border-top: 1.5px solid rgba(35, 49, 58, 0.22); font-size: 1rem; line-height: 1.3; }
+.fi-clause i { font-style: normal; font-size: 1.45rem; }
+.fi-clause small { display: block; font-size: 0.85rem; font-weight: var(--fw-bold); }
+.fi-clause .g small { color: #A8371A; }
+.fi-clause .r small { color: #0A6470; }
+.fi-clause .n { grid-column: 2 / -1; }
+.fi-sign { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding-top: var(--space-2); border-top: 1.5px solid rgba(35, 49, 58, 0.22); }
+.fi-sign svg { width: 200px; min-width: 0; flex: 0 1 auto; }
+.fi-sign path { fill: none; stroke: #1C3FAA; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.fi-sign path.fi-line { stroke: rgba(35, 49, 58, 0.5); stroke-width: 1.2; }
+#fiInk { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.is-signed #fiInk { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset 1.3s ease-in-out; }
+.fi-signbtn { background: var(--fi-ink); color: var(--hb-white); }
+.fi-signbtn:hover { background: #0E5E75; }
+.fi-signbtn:disabled { opacity: 0.45; cursor: default; }
+.fi-def { flex: 1 0 auto; display: grid; align-content: center; gap: var(--space-2); min-height: 150px; padding-top: var(--space-4); line-height: 1.5; }
+.fi-def h3 { font-size: 1.25rem; line-height: 1.2; }
+.fi-def > * { animation: fiRise 0.5s var(--fi-ease) both; }
+
+/* -------------------------------------------------------------------------
+   LA REUNIÓN
+   ------------------------------------------------------------------------- */
+
+.fi-slide > .fi-ring { position: relative; flex: 1 1 290px; min-height: 250px; overflow: hidden; }
+.fi-guest { transition: transform 1.2s var(--fi-ease); }
+.fi-guest .fi-body { transition: opacity 0.8s ease, filter 0.8s ease; }
+.fi-guest.is-out .fi-body { opacity: 0.5; filter: grayscale(1) brightness(0.62); }
+.fi-tally { font-weight: var(--fw-black); }
+.fi-meettext { min-height: 176px; display: grid; align-content: start; gap: var(--space-2); padding-top: var(--space-2); line-height: 1.45; }
+.fi-meettext .fi-title { margin: 0; font-size: 1.5rem; }
+.fi-meettext > * { animation: fiRise 0.45s var(--fi-ease) both; }
+.fi-new { padding: 8px 14px; border-radius: 6px; background: var(--fi-paper); color: var(--fi-ink); }
+.fi-invites { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-top: var(--space-3); }
+.fi-invite { padding: 10px 14px; border: 2px solid var(--fi-aqua); border-radius: var(--radius-card); background: transparent; color: var(--color-text); font: var(--fw-bold) 1rem/1.3 var(--font-sans); cursor: pointer; }
+.fi-invite:hover { background: rgba(124, 231, 225, 0.16); }
+.fi-invite:focus-visible { border-radius: var(--radius-card); }
+.fi-invite.is-done { background: var(--fi-aqua); color: var(--hb-black); }
+
+/* -------------------------------------------------------------------------
+   EN ACCIÓN
+   ------------------------------------------------------------------------- */
+
+.fi-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.fi-tab { padding: 10px 6px; border: 2px solid rgba(255, 255, 255, 0.25); border-radius: var(--radius-chip); background: transparent; color: var(--color-text); font: var(--fw-bold) 1rem var(--font-sans); cursor: pointer; }
+.fi-tab:hover { border-color: var(--fi-aqua); }
+.fi-tab[aria-pressed="true"] { border-color: var(--fi-aqua); background: var(--fi-aqua); color: var(--hb-black); }
+.fi-slide > .fi-swap { flex: 1 0 auto; display: grid; align-content: center; gap: var(--space-6); padding: var(--space-4) 0; }
+.fi-trade { display: grid; grid-template-columns: 116px minmax(0, 1fr) 116px; align-items: center; gap: var(--space-4); }
+.fi-side { display: grid; justify-items: center; gap: 8px; font-weight: var(--fw-bold); line-height: 1.2; text-align: center; }
+.fi-side i { display: grid; place-items: center; width: 100px; height: 100px; border-radius: 50%; background: #0E5E75; font-style: normal; font-size: 3rem; }
+.fi-lanes { overflow: clip; display: grid; gap: var(--space-4); }
+.fi-lane { position: relative; display: flex; align-items: center; justify-content: center; min-height: 72px; padding: 8px 40px; border-radius: 8px; font-size: 1.05rem; font-weight: var(--fw-bold); line-height: 1.25; text-align: center; color: var(--hb-black); }
+.fi-lane.go { clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 50%, calc(100% - 28px) 100%, 0 100%); background: var(--fi-coral); animation: fiInL 0.6s var(--fi-ease) both; }
+.fi-lane.back { clip-path: polygon(28px 0, 100% 0, 100% 100%, 28px 100%, 0 50%); background: var(--fi-aqua); animation: fiInR 0.6s 0.5s var(--fi-ease) both; }
+@keyframes fiInL { from { opacity: 0; transform: translateX(-60px); } }
+@keyframes fiInR { from { opacity: 0; transform: translateX(60px); } }
+.fi-swap > p { font-size: 1.05rem; line-height: 1.55; min-height: 6.2em; animation: fiRise 0.5s 0.8s var(--fi-ease) both; }
+.fi-close { padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: #0E5E75; font-weight: var(--fw-semibold); line-height: 1.45; }
+
+/* -------------------------------------------------------------------------
+   RESPONSIVO
+   ------------------------------------------------------------------------- */
+
+@media (max-width: 480px) {
+  body { padding: var(--space-2) 0; }
+  body > .wrap { padding: 0 var(--space-2); }
+  .fi-nav { gap: 6px; }
+  .fi-dot { padding: 3px 8px; font-size: 0.68rem; }
+  .fi-slide { padding: var(--space-4); }
+  .fi-cover, .fi-play, .fi-meet { padding: 0; }
+  .fi-cover-content { padding: var(--space-4); }
+  .fi-title { font-size: 1.4rem; overflow-wrap: anywhere; }
+  .fi-title--xl { font-size: 2.4rem; }
+  .fi-lead { font-size: 1rem; }
+  .fi-lbl { display: none; }
+  .fi-controls .hb-btn { padding: var(--space-2) var(--space-4); }
+  .fi-panel { padding: var(--space-2) var(--space-3) var(--space-3); }
+  .fi-slide > .fi-scene, .fi-slide > .fi-ring { flex-basis: 170px; min-height: 170px; }
+  .fi-topics { gap: 6px; margin-bottom: var(--space-2); }
+  .fi-topic { padding: 5px 2px; }
+  .fi-topic span { display: none; }
+  .fi-issue { min-height: 118px; }
+  .fi-issue .fi-title, .fi-meettext .fi-title { font-size: 1.2rem; }
+  .fi-issue p, .fi-meettext { font-size: 0.92rem; }
+  .fi-choices { grid-template-columns: 1fr; gap: var(--space-2); }
+  .fi-choice { padding: 7px 12px; font-size: 0.88rem; }
+  .fi-choice strong { margin-bottom: 0; font-size: 0.95rem; }
+  .fi-more { margin-top: var(--space-2); font-size: 0.95rem; }
+  .fi-paper { padding: var(--space-3); }
+  .fi-paper .fi-title { font-size: 1.25rem; }
+  .fi-clause { grid-template-columns: 26px minmax(0, 1fr); font-size: 0.9rem; }
+  .fi-clause i { grid-row: span 2; font-size: 1.2rem; }
+  .fi-clause .r { grid-column: 2; }
+  .fi-def { font-size: 0.95rem; }
+  .fi-invites { gap: var(--space-2); }
+  .fi-invite { padding: 8px 6px; font-size: 0.86rem; }
+  .fi-tabs { grid-template-columns: 1fr 1.12fr 1.12fr; gap: 4px; }
+  .fi-tab { padding: 8px 0; font-size: 0.82rem; }
+  .fi-slide > .fi-ring { flex-basis: 145px; min-height: 145px; }
+  .fi-trade { grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+  .fi-lanes { grid-column: 1 / -1; grid-row: 2; gap: var(--space-2); }
+  .fi-lane { min-height: 56px; padding: 6px 34px; font-size: 0.92rem; }
+  .fi-side { font-size: 0.86rem; }
+  .fi-side i { width: 64px; height: 64px; font-size: 2rem; }
+  .fi-slide > .fi-swap { gap: var(--space-3); padding: var(--space-3) 0; }
+  .fi-swap > p { font-size: 0.95rem; }
+  .fi-close { font-size: 0.92rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; }
+}
