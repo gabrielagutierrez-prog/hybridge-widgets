@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Mismo derecho, dos caminos · Hybridge</title>
+  <meta name="description" content="Acompaña a Sofía y a Elena a la misma cita médica y descubre qué barreras provocan la exclusión social.">
+  <link rel="canonical" href="https://gabrielagutierrez-prog.github.io/hybridge-widgets/widgets/mismo-derecho-dos-caminos/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hybridge">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Mismo derecho, dos caminos">
+  <meta property="og:description" content="Acompaña a Sofía y a Elena a la misma cita médica y descubre qué barreras provocan la exclusión social.">
+  <meta property="og:url" content="https://gabrielagutierrez-prog.github.io/hybridge-widgets/widgets/mismo-derecho-dos-caminos/">
+
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="widget.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <nav class="dc-nav" id="dcNav" aria-label="Secciones"></nav>
+
+  <main class="dc-deck">
+
+    <!-- PORTADA -->
+    <section class="dc-slide dc-cover" data-title="Inicio">
+      <div class="dc-cover-art" id="dcCoverArt" aria-hidden="true"></div>
+      <div class="dc-cover-content">
+        <hybridge-logo fill="#FFFFFF" width="120px"></hybridge-logo>
+        <span class="hb-overline">Exclusión social</span>
+        <h1 class="dc-title dc-title--xl">Mismo derecho, dos caminos</h1>
+        <p class="dc-lead">Sofía y Elena tienen una cita médica el mismo día, en la misma clínica. ¿Llegarán igual?</p>
+        <button type="button" class="hb-btn hb-btn-primary" id="dcStart">Acompañarlas →</button>
+      </div>
+    </section>
+
+    <!-- CAMINO: quitar una barrera deja avanzar a Elena -->
+    <section class="dc-slide dc-full" data-title="El camino">
+      <div class="dc-scene" id="dcCamino"></div>
+      <div class="dc-panel">
+        <div class="dc-info" id="dcCaminoInfo" aria-live="polite"></div>
+        <div class="dc-fila dc-fila--5" id="dcCaminoBtns" role="group" aria-label="Quitar barreras"></div>
+      </div>
+    </section>
+
+    <!-- OTROS DERECHOS -->
+    <section class="dc-slide dc-full" data-title="Otros derechos">
+      <div class="dc-scene" id="dcCalle"></div>
+      <div class="dc-panel">
+        <div class="dc-fila" id="dcCalleBtns" role="group" aria-label="Elige un derecho"></div>
+        <div class="dc-info dc-info--calle" id="dcCalleInfo" aria-live="polite"></div>
+        <button type="button" class="dc-op dc-op--fuerte dc-op--ancho" id="dcQuita"></button>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="dc-controls">
+    <button type="button" class="hb-btn hb-btn-ghost" id="dcPrev" aria-label="Anterior">←<span class="dc-lbl"> Anterior</span></button>
+    <span class="dc-count" id="dcCount"></span>
+    <button type="button" class="hb-btn hb-btn-primary" id="dcNext" aria-label="Siguiente"><span class="dc-lbl">Siguiente </span>→</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+<script src="../../scripts/hybridge-logo.js"></script>
+</body>
+</html>
